@@ -23,13 +23,16 @@ DATA.exercises.push(
     id: "lis-procrastinator",
     type: "lecture",
     title: "Inside the Mind of a Master Procrastinator",
-    instructions: "You are going to listen to a talk by the writer Tim Urban about procrastination – putting things off until later. The talk is divided into three parts. Before each part, read the questions. Then listen to that part ONCE and pause where the instructions tell you to. Answer the questions, either by writing a few words or by choosing the best alternative – A, B, C or D. Turn subtitles OFF.",
+    instructions: "You are going to listen to a talk by the writer Tim Urban about procrastination – putting things off until later. The talk is played in three parts, just like in the national test. Before each part you get time to read the questions. The recording then plays ONCE and stops by itself, and you get time to answer. You cannot pause the recording. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. At the end you have one minute to check your answers. Press Start in the player when you are ready.",
     video: { type: "youtube", id: "arj7oStGLkU" },
     credit: "Tim Urban, “Inside the mind of a master procrastinator”, TED2016. © TED Conferences, LLC. Licensed under CC BY-NC-ND 4.0.",
     sourceUrl: "https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator",
     parts: [
       {
         title: "Part 1",
+        end: 387,   // 6:27
+        read: 60,
+        answer: 75,
         cue: "Play the talk from the beginning. Pause when Tim has explained when the Rational Decision-Maker and the Monkey agree and disagree – just before he starts talking about the “Dark Playground”.",
         questions: [
           { kind: "mc", q: "How did Tim plan to write his senior thesis?", options: ["By writing the same amount every week", "By starting gently and working harder and harder towards the end", "By asking his classmates for help", "By finishing it a month before the deadline"], answer: 1 },
@@ -42,6 +45,9 @@ DATA.exercises.push(
       },
       {
         title: "Part 2",
+        end: 605,   // 10:05
+        read: 60,
+        answer: 75,
         cue: "Continue playing. Pause when Tim says that the procrastinator’s system is not pretty but works – just before he talks about the emails he got from his readers.",
         questions: [
           { kind: "short", q: "What is the “Dark Playground”?", model: "A place where you do fun, relaxing things at a time when you should be working – so it is full of guilt and anxiety.", accept: ["leisure|fun|relax|play|enjoy", "wrong time|should (be|n.?t)|guilt|dread|anxi|self.?hat|not supposed|instead of"] },
@@ -53,6 +59,8 @@ DATA.exercises.push(
       },
       {
         title: "Part 3",
+        read: 70,
+        answer: 75,
         cue: "Continue playing until the end of the talk.",
         questions: [
           { kind: "short", q: "What surprised Tim about the emails he got from readers?", model: "How serious and frustrated they were about what procrastination had done to their lives – very different from the light tone of his post.", accept: ["frustrat|serious|upset|unhapp|desperat|intense|heavy|anger|angry|sad|depress"] },
@@ -65,6 +73,7 @@ DATA.exercises.push(
       },
       {
         title: "After listening to the whole talk",
+        noAudio: true,
         cue: "",
         questions: [
           { kind: "mc", q: "How does Tim end his talk?", options: ["With a serious warning about health", "With a joke showing that he is still a procrastinator himself", "With a story from his childhood", "With advice on how to set deadlines"], answer: 1 }

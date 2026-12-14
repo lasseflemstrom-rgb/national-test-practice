@@ -120,6 +120,25 @@
   .part .player { max-width: 560px; margin: 4px 0 14px; }
   .credit { font-size: .85rem; color: var(--muted); margin: 0; }
   .credit a { color: var(--blue-dark); }
+  /* Listening test mode: small fixed player on the right */
+  .lpanel { position: fixed; right: 16px; top: 16px; width: 320px; z-index: 20; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .lpanel .player { margin-bottom: 10px; }
+  .player.locked .shield { position: absolute; inset: 0; z-index: 2; }
+  .lstatus .phase { font-size: .95rem; margin-bottom: 4px; }
+  .lstatus .timer { font-size: 1.6rem; font-weight: 700; color: var(--blue-dark); font-variant-numeric: tabular-nums; }
+  .lstatus .bar { height: 6px; background: var(--blue-light); border-radius: 3px; overflow: hidden; margin: 6px 0 10px; }
+  .lstatus .bar span { display: block; height: 100%; width: 0; background: var(--blue); transition: width .25s linear; }
+  .lbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lpanel .credit { margin-top: 8px; font-size: .75rem; }
+  section.part.active { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-light); }
+  body.has-lpanel main { max-width: 1240px; padding-right: 360px; }
+  @media (max-width: 1000px) {
+    body.has-lpanel main { padding-right: 16px; }
+    .lpanel { position: sticky; top: 0; width: auto; right: auto; margin-bottom: 16px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px; align-items: start; }
+    .lpanel .player { margin: 0; }
+    .lpanel .credit { grid-column: 1 / -1; margin: 0; }
+  }
+  @media (max-width: 560px) { .lpanel { grid-template-columns: 1fr; } }
   .correction { color: var(--green); font-weight: 700; margin-left: 2px; }
   .keylist ol { columns: 2; margin: 0; }
   .wordsLayout { display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start; }
