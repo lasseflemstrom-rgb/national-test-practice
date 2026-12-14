@@ -128,6 +128,7 @@
   .lstatus .timer { font-size: 1.6rem; font-weight: 700; color: var(--blue-dark); font-variant-numeric: tabular-nums; }
   .lstatus .bar { height: 6px; background: var(--blue-light); border-radius: 3px; overflow: hidden; margin: 6px 0 10px; }
   .lstatus .bar span { display: block; height: 100%; width: 0; background: var(--blue); transition: width .25s linear; }
+  .lstatus.playing .timer, .lstatus.playing .bar { display: none; }
   .lbtns { display: flex; gap: 8px; flex-wrap: wrap; }
   .lpanel .credit { margin-top: 8px; font-size: .75rem; }
   section.part.active { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-light); }

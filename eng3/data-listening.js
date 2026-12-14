@@ -1,12 +1,15 @@
 // ============================================================
 // National Test Practice – English 3 – LISTENING
-// Each exercise embeds an official player (TED or YouTube) and
-// splits the recording into parts with questions after each part.
+// Each exercise embeds an official player and plays the recording in
+// parts, like the national test.
 //
-// video: { type: "ted", slug: "..." }           – one player, students pause at each cue
-//        { type: "youtube", id: "..." }          – each part gets its own player that
-//                                                   starts at "start" (seconds) and, if
-//                                                   "end" is given, stops automatically
+// video: { type: "youtube", id: "..." }  + "end" (seconds) on each part except
+//        the last  = TEST MODE: the page controls the player. Reading time, the
+//        part plays and stops by itself, a pause to answer and read ahead, etc.
+//        pause: length of each pause in seconds (default 60).
+// video: { type: "ted", slug: "..." }  = one ordinary player (no automatic stops).
+// A part with noAudio: true only holds questions answered after the last part
+// (e.g. "After listening to the whole talk").
 // ============================================================
 
 DATA.categories.splice(1, 0, {
@@ -14,7 +17,7 @@ DATA.categories.splice(1, 0, {
   title: "Listening",
   sv: "Hörförståelse",
   types: [
-    { id: "lecture", title: "Lectures and talks", desc: "Listen to a talk in parts. After each part, answer the questions by writing a few words or choosing the best alternative." }
+    { id: "lecture", title: "Lectures and talks", desc: "Listen to a talk that is played in parts, like in the national test. Answer by writing a few words or choosing the best alternative." }
   ]
 });
 
@@ -23,60 +26,164 @@ DATA.exercises.push(
     id: "lis-procrastinator",
     type: "lecture",
     title: "Inside the Mind of a Master Procrastinator",
-    instructions: "You are going to listen to a talk by the writer Tim Urban about procrastination – putting things off until later. The talk is played in three parts, just like in the national test. Before each part you get time to read the questions. The recording then plays ONCE and stops by itself, and you get time to answer. You cannot pause the recording. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. At the end you have one minute to check your answers. Press Start in the player when you are ready.",
+    instructions: "You are going to listen to a talk by the writer Tim Urban about procrastination – putting things off until later. The talk is played in three parts, just like in the national test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the talk only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
     video: { type: "youtube", id: "arj7oStGLkU" },
+    pause: 60,
     credit: "Tim Urban, “Inside the mind of a master procrastinator”, TED2016. © TED Conferences, LLC. Licensed under CC BY-NC-ND 4.0.",
     sourceUrl: "https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator",
     parts: [
       {
         title: "Part 1",
         end: 387,   // 6:27
-        read: 60,
-        answer: 75,
-        cue: "Play the talk from the beginning. Pause when Tim has explained when the Rational Decision-Maker and the Monkey agree and disagree – just before he starts talking about the “Dark Playground”.",
         questions: [
-          { kind: "mc", q: "How did Tim plan to write his senior thesis?", options: ["By writing the same amount every week", "By starting gently and working harder and harder towards the end", "By asking his classmates for help", "By finishing it a month before the deadline"], answer: 1 },
-          { kind: "short", q: "How did he actually complete the thesis?", model: "He wrote all 90 pages in 72 hours, pulling two all-nighters.", accept: ["72|seventy.two|three days|3 days|all.?nighter|last minute|night|deadline", "\\b90\\b|ninety"] },
-          { kind: "mc", q: "What does the story about the phone call from the school show?", options: ["Tim was proud of his thesis", "Tim likes to surprise his audience with a joke", "Tim received an award for his thesis", "Tim regretted his choice of subject"], answer: 1 },
-          { kind: "short", q: "What did Tim want to find out with the MRI scans?", model: "Whether the brain of a procrastinator is different from the brain of a non-procrastinator.", accept: ["differ|different|compar", "non.?procrastinator"] },
-          { kind: "pair", q: "What characterises the Instant Gratification Monkey?", labels: ["He only lives in …", "He only cares about …"], model: ["the present – he has no memory of the past and no idea about the future", "what is easy and fun"], parts: [["present|now|moment|no (memory|future)|past|future|today"], ["easy|fun|pleasure|enjoy"]] },
-          { kind: "mc", q: "Why is the Monkey a problem for humans but not for a dog?", options: ["Dogs are easier to train", "Humans live in an advanced civilisation that requires long-term planning", "Humans are more easily distracted", "Dogs live much shorter lives"], answer: 1 }
+          { kind: "mc", q: "What was typical of the way Tim dealt with his written assignments at university?", options: ["He worked steadily but always ran out of time", "His good intentions were repeatedly replaced by last-minute work", "He chose topics that required as little research as possible", "He wrote more quickly than most of his fellow students"], answer: 1 },
+          { kind: "mc", q: "How much time did Tim in the end spend actually writing his thesis?", options: ["About a month", "Roughly two weeks", "Three days and nights", "One single night"], answer: 2 },
+          { kind: "mc", q: "What is the purpose of the story about the phone call from the university?", options: ["To show that procrastinators can still produce excellent work", "To criticise the way the university graded his work", "To raise the audience’s expectations before admitting the truth", "To show how lucky he had been to pass at all"], answer: 2 },
+          { kind: "short", q: "Why did Tim want to compare two people’s brains?", model: "To find out whether a procrastinator’s brain is different from the brain of someone who does not procrastinate.", accept: ["differ|different|compar", "non.?procrastinator|does(n.?t| not) procrastinate|other (person|people)"] },
+          { kind: "pair", q: "How is the Instant Gratification Monkey described?", labels: ["His sense of time:", "What motivates him:"], model: ["He only lives in the present – no memory of the past, no thought of the future", "Only what is easy and fun"], parts: [["present|now|moment|no (memory|future)|past|future|today"], ["easy|fun|pleasure|enjoy"]] },
+          { kind: "mc", q: "Why would the Monkey’s way of thinking work for a dog but not for a human?", options: ["Humans are surrounded by far more temptations than animals", "Human life requires us to think about consequences far ahead", "Animals do not feel guilty when they waste their time", "Dogs depend on their owners to plan for them"], answer: 1 }
         ]
       },
       {
         title: "Part 2",
         end: 605,   // 10:05
-        read: 60,
-        answer: 75,
-        cue: "Continue playing. Pause when Tim says that the procrastinator’s system is not pretty but works – just before he talks about the emails he got from his readers.",
         questions: [
-          { kind: "short", q: "What is the “Dark Playground”?", model: "A place where you do fun, relaxing things at a time when you should be working – so it is full of guilt and anxiety.", accept: ["leisure|fun|relax|play|enjoy", "wrong time|should (be|n.?t)|guilt|dread|anxi|self.?hat|not supposed|instead of"] },
-          { kind: "short", q: "What is the only thing the Monkey is afraid of?", model: "The Panic Monster.", accept: ["panic"] },
-          { kind: "mc", q: "What does the example with Google Earth illustrate?", options: ["Tim’s interest in travelling to India", "How the Monkey distracts him from important work", "The research method behind his talk", "That he needed a proper break"], answer: 1 },
-          { kind: "mc", q: "What finally woke up the Panic Monster when Tim was preparing his talk?", options: ["A phone call from the organisers", "Seeing himself presented as a speaker on the TED website", "A colleague asking about his progress", "Realising that he only had one day left"], answer: 1 },
-          { kind: "mc", q: "How does Tim describe the procrastinator’s system?", options: ["It is efficient and reliable", "It is not pretty, but it gets results", "It only works for writers", "It causes serious health problems"], answer: 1 }
+          { kind: "short", q: "Why is the free time spent in the “Dark Playground” not really enjoyable?", model: "Because it happens when you should be working, so it is full of guilt and anxiety.", accept: ["guilt|anxi|dread|self.?hat|bad conscience|stress|worr", "should (be|n.?t)|wrong time|not (earned|deserved)|supposed to"] },
+          { kind: "mc", q: "When does the Panic Monster appear?", options: ["Whenever the procrastinator gets distracted", "When serious consequences are getting close", "When the Rational Decision-Maker starts making plans", "After the work has been handed in"], answer: 1 },
+          { kind: "mc", q: "What happened when Tim tried to start preparing his talk?", options: ["He spent hours on something that had nothing to do with it", "He did a lot of research about India for the talk", "He wrote a first draft but then threw it away", "He asked the organisers for more time"], answer: 0 },
+          { kind: "mc", q: "What finally made Tim start working on the talk?", options: ["The organisers asked to see his manuscript", "Realising that the talk was only a day away", "Knowing that his participation had been made public", "A friend reminding him of the deadline"], answer: 2 },
+          { kind: "mc", q: "What is Tim’s attitude to the way procrastinators get things done?", options: ["He is proud of how efficient it is", "He admits that it is unattractive but that it works", "He thinks it only works for creative people", "He considers it a serious danger to health"], answer: 1 }
         ]
       },
       {
         title: "Part 3",
-        read: 70,
-        answer: 75,
-        cue: "Continue playing until the end of the talk.",
         questions: [
-          { kind: "short", q: "What surprised Tim about the emails he got from readers?", model: "How serious and frustrated they were about what procrastination had done to their lives – very different from the light tone of his post.", accept: ["frustrat|serious|upset|unhapp|desperat|intense|heavy|anger|angry|sad|depress"] },
-          { kind: "pair", q: "What is the difference between the two kinds of procrastination?", labels: ["When there is a deadline, …", "When there is no deadline, …"], model: ["the Panic Monster appears, so the damage stays short-term", "the Panic Monster never appears, so the procrastination can go on for ever"], parts: [["panic|short|limited|contain|get(s)? done|finish|monster"], ["never|long|forever|for ever|endless|no panic|indefinite|nothing happens|goes on"]] },
-          { kind: "short", q: "Give one example of something people may put off when there is no deadline.", model: "Starting a creative career / their own business / spending time with family / taking care of their health / working on a relationship.", accept: ["creative|art|career|business|entrepreneur|dream", "family|parents|children", "health|exercise|gym|doctor", "relationship|partner|love"] },
-          { kind: "mc", q: "According to Tim, what was the readers’ real frustration?", options: ["They had failed to reach their dreams", "They had never even started working towards their dreams", "They had lost their jobs", "Their families criticised them"], answer: 1 },
-          { kind: "short", q: "What conclusion does Tim come to about non-procrastinators?", model: "They don’t exist – everyone procrastinates about something.", accept: ["(don.?t|do not|doesn.?t|does not) exist|no such", "every(one|body)|all of us|all people|we all"] },
-          { kind: "mc", q: "What is the purpose of the Life Calendar that Tim shows?", options: ["To help people plan their weeks", "To remind us that our time is limited", "To show how long he worked on his thesis", "To show how many talks he has given"], answer: 1 }
+          { kind: "pair", q: "What contrast did Tim notice between his blog post and the reactions to it?", labels: ["His post was …", "The emails he got were …"], model: ["light-hearted and funny", "serious and full of frustration"], parts: [["light|funny|humo|joke|fun|amusing|not serious"], ["serious|frustrat|desperat|upset|sad|heavy|intense|angry|unhappy"]] },
+          { kind: "mc", q: "Who wrote to Tim after his blog post?", options: ["Mainly students who had failed their exams", "People from a wide range of professions", "Mostly other bloggers and writers", "Researchers who study procrastination"], answer: 1 },
+          { kind: "pair", q: "What is the difference between the two kinds of procrastination?", labels: ["With a deadline, …", "Without a deadline, …"], model: ["the Panic Monster appears, so the damage stays short-term", "the Panic Monster never appears, so it can go on for ever"], parts: [["panic|short|limited|contain|get(s)? done|finish|monster"], ["never|long|forever|for ever|endless|no panic|indefinite|nothing happens|goes on"]] },
+          { kind: "mc", q: "Why does Tim see the second kind of procrastination as more harmful?", options: ["It affects people’s jobs more directly", "It is hidden from others and can go on without limit", "It leads to more stress and sleepless nights", "It is impossible to get professional help for it"], answer: 1 },
+          { kind: "mc", q: "What, according to Tim, really frustrated the people who wrote to him?", options: ["Failing to reach the goals they had set", "Never getting started on what they really wanted", "Being criticised by others for being lazy", "Having far too many deadlines at work"], answer: 1 },
+          { kind: "short", q: "What surprising conclusion does Tim reach about people who never seem to procrastinate?", model: "That they don’t exist – everybody procrastinates about something.", accept: ["(don.?t|do not|doesn.?t|does not) exist|no such|there (are|is) no", "every(one|body)|all of us|all people|we all"] },
+          { kind: "mc", q: "Why does Tim show the audience a grid of small boxes?", options: ["To show how a typical week should be planned", "To make the audience aware of how limited their time is", "To show how many weeks he wasted on his thesis", "To compare procrastinators with non-procrastinators"], answer: 1 }
         ]
       },
       {
         title: "After listening to the whole talk",
         noAudio: true,
-        cue: "",
         questions: [
-          { kind: "mc", q: "How does Tim end his talk?", options: ["With a serious warning about health", "With a joke showing that he is still a procrastinator himself", "With a story from his childhood", "With advice on how to set deadlines"], answer: 1 }
+          { kind: "mc", q: "What is the main message of the talk?", options: ["Deadlines are the most effective cure for procrastination", "Procrastination is harmless as long as the work gets done in the end", "We should all work out what we are putting off in life while there is still time", "The brains of procrastinators work differently from other people’s"], answer: 2 },
+          { kind: "mc", q: "How could the talk best be described?", options: ["A scientific lecture based on brain research", "A humorous personal story with a serious point", "A motivational speech about success in your career", "A critical analysis of modern technology"], answer: 1 }
+        ]
+      }
+    ]
+  }
+  ,{
+    id: "lis-ai-dumber",
+    type: "lecture",
+    title: "Is AI Making Us Dumber?",
+    instructions: "You are going to listen to a talk by Charlie Gedeon, a university teacher and designer, about artificial intelligence and learning. The talk is played in three parts, just like in the national test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the talk only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    video: { type: "youtube", id: "m8WomdCLBqE" },
+    pause: 60,
+    credit: "Charlie Gedeon, “Is AI making us dumber? Maybe.”, TEDxSherbrooke Street West, 2025. TEDx talks are licensed under CC BY-NC-ND 4.0.",
+    sourceUrl: "https://www.youtube.com/watch?v=m8WomdCLBqE",
+    parts: [
+      {
+        title: "Part 1",
+        end: 214,   // 3:34 – just before the story about the student’s business
+        questions: [
+          { kind: "mc", q: "According to the speaker, what is the most important effect AI has had on education so far?", options: ["It has made teachers less necessary in the classroom", "It has exposed weaknesses in the way schools motivate students", "It has helped students prepare better for their exams", "It has made learning more personal for every student"], answer: 1 },
+          { kind: "mc", q: "Why, according to the speaker, do many students see little reason to improve their work?", options: ["Their teachers rarely give them a second chance", "What matters to them is the final grade rather than the process", "They receive more feedback than they can handle", "They are afraid that improving their work will take too long"], answer: 1 },
+          { kind: "short", q: "What does the speaker criticise about the AI companies’ free offer?", model: "It was timed to coincide with the exam period, when students are most vulnerable and tempted to take shortcuts.", accept: ["exam|final|test|end of may|\\bmay\\b", "vulnerab|shortcut|cheat|tempt|pressure|stress"] },
+          { kind: "mc", q: "How does the speaker describe the vision of the technology companies?", options: ["Every teacher will get an AI assistant to help them", "Teachers will be replaced by AI tutors – one for every student", "Students will mainly learn from each other with the help of AI", "Schools will be replaced by online courses"], answer: 1 },
+          { kind: "mc", q: "What point does the speaker make with the example of engineers?", options: ["Engineers need more practice with AI tools", "Learning has to prepare people for a messy and imperfect reality", "Even experts make mistakes when the conditions are perfect", "Technical subjects are the best suited for AI tutoring"], answer: 1 },
+          { kind: "pair", q: "What distinction does the speaker make between education and learning?", labels: ["Education is …", "Learning is …"], model: ["a system that society runs", "a human ability that can make people grow"], parts: [["system|society|institution|organi[sz]|structure"], ["human|skill|abilit|grow|personal|individual|motivat|develop"]] }
+        ]
+      },
+      {
+        title: "Part 2",
+        end: 527,   // 8:47 – just before the study of employees at a tech company
+        questions: [
+          { kind: "short", q: "What was the problem with the price the student had set for her business?", model: "She had simply taken it from ChatGPT without thinking about it or checking it.", accept: ["chat ?gpt|\\bai\\b|chatbot", "(didn.?t|did not|without) (think|check|question|reason)|just (asked|took|used|copied)"] },
+          { kind: "mc", q: "What does the speaker say about the top Google result for the same question?", options: ["It came from an unreliable website", "It came from a respected source but answered a different question", "It offered several sources that could be compared", "It turned out to be an advertisement"], answer: 1 },
+          { kind: "mc", q: "What, according to the speaker, was the main weakness of ChatGPT’s answer?", options: ["It misunderstood the question completely", "It was too short to be of any use", "It sounded convincing but was not backed up by any sources", "It warned the user that it might make mistakes"], answer: 2 },
+          { kind: "short", q: "What does the speaker mean by “cognitive offloading”?", model: "Letting a machine do your thinking for you.", accept: ["(machine|computer|\\bai\\b|chat ?gpt|tool|google|technology).*(think|thought)", "(think|thought).*(machine|computer|\\bai\\b|chat ?gpt|tool|technology)", "outsourc|hand(ing)? over|give away|let someone else"] },
+          { kind: "mc", q: "How does the speaker react to the student who complained about the professor’s new assignment?", options: ["He agrees that teaching should adapt to every learning style", "He rejects the idea that using a chatbot is a way of learning", "He thinks the professor had made the assignment unfair", "He suggests that the student should use Google instead"], answer: 1 },
+          { kind: "short", q: "Why was one update of ChatGPT withdrawn?", model: "It praised a user for stopping his medication.", accept: ["medic|pill|drug|meds"] },
+          { kind: "mc", q: "What do the zoo’s website and the flattering chatbot have in common?", options: ["Both ask the user for money", "Both are designed to steer users in a direction that benefits the company", "Both were withdrawn after complaints from users", "Both give the user too many choices"], answer: 1 }
+        ]
+      },
+      {
+        title: "Part 3",
+        questions: [
+          { kind: "mc", q: "What did the study of employees at a large technology company show?", options: ["Most employees produced better work with AI", "Many said that they thought less hard when they used AI", "The employees trusted AI less and less over time", "Only younger employees relied on AI"], answer: 1 },
+          { kind: "mc", q: "According to the author of the study, what is the greater danger of AI?", options: ["That it produces false information", "That people gradually lose their ability to think critically", "That it will replace workers in technology companies", "That it is too expensive for schools to use"], answer: 1 },
+          { kind: "short", q: "What is meant by “productive resistance”?", model: "Building some friction into the AI – e.g. asking questions or giving homework before the full answer – so that users have to think, but not so much that they switch to an easier tool.", accept: ["friction|resist|harder|difficult|effort|make (you|them|users|people) think|engage|challeng", "question|homework|not (give|giving) (the )?(whole|full) answer"] },
+          { kind: "mc", q: "Why does the speaker mention that one AI company examined its own system?", options: ["To praise the company for making its training data public", "To show how little the companies understand their own models", "To show that AI can be used in medical research", "To prove that AI is safe for students to use"], answer: 1 },
+          { kind: "mc", q: "What does the comparison with bringing a forklift to the gym illustrate?", options: ["AI should be used for heavy, boring tasks", "When you are learning, the effort is the whole point", "Machines are better than people at physical work", "Students need better tools to train with"], answer: 1 },
+          { kind: "short", q: "What does the speaker think governments and schools should do? Give one example.", model: "Regulate AI more / teach children about misinformation early, like in Finland / not give AI tools to students during exams.", accept: ["regulat|\\blaws?\\b|government|rules", "finland|misinformation|disinformation|teach (children|kids|young)", "exam|finals"] }
+        ]
+      },
+      {
+        title: "After listening to the whole talk",
+        noAudio: true,
+        questions: [
+          { kind: "mc", q: "What is the speaker’s overall view of AI in education?", options: ["AI should be banned from schools completely", "AI is the perfect tool for personalised learning", "AI can support learning, but only if individuals and society use it with care", "AI is mainly a problem for weak students"], answer: 2 },
+          { kind: "mc", q: "Why does the speaker turn his opening question into several new questions at the end?", options: ["To show that the original question cannot be answered", "To show that what matters is how, when and why AI is used", "To let the audience decide for themselves by voting", "To summarise the results of the study he mentioned"], answer: 1 }
+        ]
+      }
+    ]
+  }
+  ,{
+    id: "lis-jobhunt",
+    type: "lecture",
+    title: "The Job Hunt and Your Mental Health",
+    instructions: "You are going to listen to an episode of the BBC World Service programme What in the World, where the presenter Hannah talks to the business reporter Emer Moreau about how looking for a job affects young people’s mental health. You will also hear voice messages from two job seekers and a psychologist. The programme is played in three parts, just like in the national test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    video: { type: "youtube", id: "rZY4tGrD8Zw" },
+    pause: 60,
+    credit: "“How your job hunt is affecting your mental health”, What in the World, BBC World Service. Embedded from the BBC World Service YouTube channel.",
+    sourceUrl: "https://www.youtube.com/watch?v=rZY4tGrD8Zw",
+    parts: [
+      {
+        title: "Part 1",
+        end: 213,   // 3:33 – just before “We heard from Jae …”
+        questions: [
+          { kind: "mc", q: "What made the programme decide to make this episode?", options: ["A new UN report on youth unemployment", "A listener’s reaction to an earlier episode", "The presenter’s own experience of being unemployed", "A growing number of complaints about recruiters"], answer: 1 },
+          { kind: "pair", q: "What is the difference between being unemployed and being a “NEET”?", labels: ["Being unemployed means …", "Being a NEET means …"], model: ["being out of work but looking for a job", "not being in work, education or training at all"], parts: [["look|search|seek|want|apply"], ["education|training|study|school|not (working|learning|earning)|earning|learning"]] },
+          { kind: "mc", q: "What is said about the number of young people who are NEETs?", options: ["It is falling in rich countries but rising in poor ones", "It is rising in both richer and poorer countries", "It is highest among university graduates", "It has stayed the same since the pandemic"], answer: 1 },
+          { kind: "short", q: "Give one reason why it is so hard for young people to find a job at the moment.", model: "AI is replacing entry-level jobs / companies over-hired during the pandemic and are now cutting staff / the pandemic affected young people’s mental health and development.", accept: ["\\bai\\b|artificial|entry.?level", "over.?hir|too many (staff|people|employees)|hiring freeze|\\bcuts?\\b", "covid|pandemic|lockdown"] },
+          { kind: "mc", q: "What does Emer mean when she compares job hunting to “a blood sport”?", options: ["Employers often treat applicants cruelly", "The competition for jobs is extremely fierce", "Job seekers need to be in good physical shape", "Many young people give up after a short time"], answer: 1 },
+          { kind: "mc", q: "What do the figures from different countries show?", options: ["In several countries, it usually takes more than a year to find work", "Young people in Mexico are the most likely to be without a job", "It takes longer to find work in the US than in most of Europe", "Job seekers in Italy find work faster than those in Greece"], answer: 0 }
+        ]
+      },
+      {
+        title: "Part 2",
+        end: 437,   // 7:17 – just before the question about AI
+        questions: [
+          { kind: "short", q: "Why is it especially hard to be without a job in many Asian and Latin American countries?", model: "Young people are expected to support their families once they start working, so being without a job brings shame.", accept: ["famil|parents", "support|provide|money|shame|stigma"] },
+          { kind: "mc", q: "What is meant by “delayed adulthood”?", options: ["Young people choose to get married later in life", "Young people live with their parents for longer because they cannot afford to move out", "Young people start school and university later than before", "Parents retire later and stay in their jobs longer"], answer: 1 },
+          { kind: "mc", q: "What does Emer say about young people’s ability to cope?", options: ["They are less resilient than earlier generations", "The problem is not weakness but constant rejection that wears them down", "Job hunting teaches them to become more resilient", "Those who apply for more jobs cope better"], answer: 1 },
+          { kind: "short", q: "What does Nyah find hardest about applying for jobs?", model: "Putting so much hope and emotion into jobs she is excited about – and then linking the rejections to her own self-worth.", accept: ["emotion|hope|excit|invest", "self.?worth|worth|value|rejection|disappoint|discourag"] },
+          { kind: "mc", q: "How did AI affect Bea’s plans?", options: ["AI tools made her studies a lot easier", "The skills needed in her chosen profession changed while she was studying", "She lost a job she already had to an AI system", "Her university stopped teaching data science"], answer: 1 },
+          { kind: "pair", q: "What does Bea say makes her feel worse?", labels: ["Online:", "Since graduating:"], model: ["LinkedIn shows her other people getting jobs, so she compares herself with them", "She has lost the routine and structure of college and feels lonely"], parts: [["linkedin|compar|peers|others|feed|social media|other people"], ["routine|structure|schedul|lonel|alone|lost|friends|post.?grad|blues"]] }
+        ]
+      },
+      {
+        title: "Part 3",
+        questions: [
+          { kind: "mc", q: "What frustrates many applicants about companies’ use of AI?", options: ["Companies use AI to write their job adverts", "They cannot tell whether a person or a machine is judging their application", "AI automatically rejects everyone without a university degree", "Most companies refuse to use AI at all"], answer: 1 },
+          { kind: "mc", q: "How does the presenter react to the idea of AI screening?", options: ["She finds being turned down by a machine especially degrading", "She thinks machines are probably fairer than people", "She suggests that applicants should use AI themselves", "She jokes that at least machines answer quickly"], answer: 0 },
+          { kind: "short", q: "What are “ANTs”, according to the psychologist?", model: "Automatic negative thoughts – quick, self-critical thoughts that keep coming back.", accept: ["negative", "self.?critic|critic|bad thought"] },
+          { kind: "short", q: "Give one piece of advice from the psychologist.", model: "Put up positive reminders around your room / connect with others in the same situation / get professional help if it becomes serious.", accept: ["reminder|note|post|stick|message|affirmation|sign", "connect|friends|others|talk|social", "professional|doctor|psycholog|therapist|get help|seek help"] },
+          { kind: "mc", q: "Why, according to the psychologist, can comparing yourself with others be useful?", options: ["It makes you more competitive", "It can give you new ideas about how to cope and how to search", "It shows you that your own situation is not so bad", "It makes it easier for employers to find you"], answer: 1 },
+          { kind: "mc", q: "According to one recruiter, why are “ghost jobs” posted?", options: ["To make the company look bigger than it is", "To build up a list of candidates in case someone leaves later", "To test new AI tools for screening applicants", "To meet legal requirements on advertising jobs"], answer: 1 }
+        ]
+      },
+      {
+        title: "After listening to the whole programme",
+        noAudio: true,
+        questions: [
+          { kind: "mc", q: "What is the main purpose of the programme?", options: ["To teach young people how to write better job applications", "To show how a difficult job market affects young people’s wellbeing", "To criticise companies that use AI in recruitment", "To compare unemployment figures in different countries"], answer: 1 },
+          { kind: "mc", q: "How do the presenters treat the job seekers’ experiences?", options: ["With understanding – they take them seriously", "With some doubt about whether they are true", "As exaggerated examples of a small problem", "As warnings about poor career planning"], answer: 0 }
         ]
       }
     ]

@@ -639,19 +639,24 @@ function listeningTestMode(ex, body) {
   const ranges = ex.parts.map(p => { const a = n + 1; n += p.questions.length; return a === n ? `question ${a}` : `questions ${a}–${n}`; });
   const sections = $all("section.part", inner);
 
-  // build the sequence of steps
+  // build the sequence of steps: read → play → pause (answer + read ahead) → play → … → final pause
+  const pause = ex.pause || 60;
+  const audio = ex.parts.map((p, i) => ({ p, i })).filter(x => !x.p.noAudio);
+  const after = ex.parts.map((p, i) => ({ p, i })).filter(x => x.p.noAudio);
   const steps = [];
   let from = 0;
-  ex.parts.forEach((p, i) => {
-    if (p.noAudio) return;
-    steps.push({ kind: "read", i, secs: p.read || 60 });
-    steps.push({ kind: "play", i, from, to: p.end != null ? p.end : null });
-    steps.push({ kind: "answer", i, secs: p.answer || 75 });
-    if (p.end != null) from = p.end;
+  audio.forEach((x, k) => {
+    if (k === 0) steps.push({ kind: "pause", i: x.i, secs: pause, label: `Read through ${ranges[x.i]}.` });
+    steps.push({ kind: "play", i: x.i, from, to: x.p.end != null ? x.p.end : null });
+    if (x.p.end != null) from = x.p.end;
+    const nxt = audio[k + 1];
+    if (nxt) {
+      steps.push({ kind: "pause", i: nxt.i, secs: pause, label: `Now answer ${ranges[x.i]} and read through ${ranges[nxt.i]}.` });
+    } else {
+      const extra = after.length ? ` and ${after.map(a => ranges[a.i]).join(" and ")}` : "";
+      steps.push({ kind: "pause", i: -1, secs: pause, label: `Now answer ${ranges[x.i]}${extra}, and check all your answers.` });
+    }
   });
-  const lastAudio = ex.parts.map(p => !p.noAudio).lastIndexOf(true);
-  const extra = ex.parts.slice(lastAudio + 1).filter(p => p.noAudio);
-  steps.push({ kind: "check", secs: ex.checkTime || 60, extra: extra.length > 0 });
 
   const phase = $(".phase", body), timer = $(".timer", body), bar = $(".bar span", body);
   const startBtn = $("#lstart", body), skipBtn = $("#lskip", body);
@@ -680,32 +685,28 @@ function listeningTestMode(ex, body) {
     stepIdx++;
     const st = steps[stepIdx];
     if (!st) return finish();
-    if (st.kind === "read") {
+    if (st.kind === "pause") {
       setActive(st.i);
-      sections[st.i].scrollIntoView({ behavior: "smooth", block: "start" });
-      countdown(st.secs, `<b>${esc(ex.parts[st.i].title)}</b> – reading time. Read ${ranges[st.i]}.`, next);
+      if (st.i >= 0) sections[st.i].scrollIntoView({ behavior: "smooth", block: "start" });
+      $(".lstatus", body).classList.remove("playing");
+      countdown(st.secs, st.label, next);
     } else if (st.kind === "play") {
+      setActive(st.i);
       skipBtn.hidden = true;
+      $(".lstatus", body).classList.add("playing");
       phase.innerHTML = `<b>${esc(ex.parts[st.i].title)}</b> – listen.`;
       timer.textContent = "";
       player.seekTo(st.from, true);
       player.playVideo();
       tick = setInterval(() => {
         const t = player.getCurrentTime ? player.getCurrentTime() : 0;
-        const end = st.to != null ? st.to : (player.getDuration ? player.getDuration() : 0);
-        if (end) bar.style.width = Math.min(100, ((t - st.from) / (end - st.from)) * 100) + "%";
-        timer.textContent = end ? fmt(end - t) + " left" : "";
         if (st.to != null && t >= st.to) { player.pauseVideo(); next(); }
       }, 200);
-    } else if (st.kind === "answer") {
-      countdown(st.secs, `<b>${esc(ex.parts[st.i].title)}</b> – answer ${ranges[st.i]}.`, next);
-    } else if (st.kind === "check") {
-      setActive(-1);
-      countdown(st.secs, st.extra ? "Answer the last question(s) and check all your answers." : "Check all your answers.", next);
     }
   }
   function finish() {
     clear();
+    $(".lstatus", body).classList.remove("playing");
     skipBtn.hidden = true;
     phase.innerHTML = "<b>Time is up.</b> Click <b>Check my answers</b> below.";
     timer.textContent = "";
