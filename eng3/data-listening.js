@@ -23,15 +23,14 @@ DATA.exercises.push(
     id: "lis-procrastinator",
     type: "lecture",
     title: "Inside the Mind of a Master Procrastinator",
-    instructions: "You are going to listen to a talk by the writer Tim Urban about procrastination – putting things off until later. The talk is divided into three parts. Before each part, read the questions. Then listen to that part ONCE, pause, and answer the questions, either by writing a few words or by choosing the best alternative – A, B, C or D. Turn subtitles OFF.",
+    instructions: "You are going to listen to a talk by the writer Tim Urban about procrastination – putting things off until later. The talk is divided into three parts. Before each part, read the questions. Then listen to that part ONCE and pause where the instructions tell you to. Answer the questions, either by writing a few words or by choosing the best alternative – A, B, C or D. Turn subtitles OFF.",
     video: { type: "youtube", id: "arj7oStGLkU" },
     credit: "Tim Urban, “Inside the mind of a master procrastinator”, TED2016. © TED Conferences, LLC. Licensed under CC BY-NC-ND 4.0.",
     sourceUrl: "https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator",
     parts: [
       {
         title: "Part 1",
-        start: 0,
-        cue: "Press play. Stop at about 4:30, when Tim has explained when the Rational Decision-Maker and the Monkey agree and when they disagree.",
+        cue: "Play the talk from the beginning. Pause when Tim has explained when the Rational Decision-Maker and the Monkey agree and disagree – just before he starts talking about the “Dark Playground”.",
         questions: [
           { kind: "mc", q: "How did Tim plan to write his senior thesis?", options: ["By writing the same amount every week", "By starting gently and working harder and harder towards the end", "By asking his classmates for help", "By finishing it a month before the deadline"], answer: 1 },
           { kind: "short", q: "How did he actually complete the thesis?", model: "He wrote all 90 pages in 72 hours, pulling two all-nighters.", accept: ["72|seventy.two|three days|3 days|all.?nighter|last minute|night|deadline", "\\b90\\b|ninety"] },
@@ -43,8 +42,7 @@ DATA.exercises.push(
       },
       {
         title: "Part 2",
-        start: 265,
-        cue: "Press play – this part starts just before 4:30. Stop at about 7:00, when Tim describes the procrastinator’s system as ugly but working.",
+        cue: "Continue playing. Pause when Tim says that the procrastinator’s system is not pretty but works – just before he talks about the emails he got from his readers.",
         questions: [
           { kind: "short", q: "What is the “Dark Playground”?", model: "A place where you do fun, relaxing things at a time when you should be working – so it is full of guilt and anxiety.", accept: ["leisure|fun|relax|play|enjoy", "wrong time|should (be|n.?t)|guilt|dread|anxi|self.?hat|not supposed|instead of"] },
           { kind: "short", q: "What is the only thing the Monkey is afraid of?", model: "The Panic Monster.", accept: ["panic"] },
@@ -55,8 +53,7 @@ DATA.exercises.push(
       },
       {
         title: "Part 3",
-        start: 415,
-        cue: "Press play – this part starts just before 7:00. Listen to the end of the talk.",
+        cue: "Continue playing until the end of the talk.",
         questions: [
           { kind: "short", q: "What surprised Tim about the emails he got from readers?", model: "How serious and frustrated they were about what procrastination had done to their lives – very different from the light tone of his post.", accept: ["frustrat|serious|upset|unhapp|desperat|intense|heavy|anger|angry|sad|depress"] },
           { kind: "pair", q: "What is the difference between the two kinds of procrastination?", labels: ["When there is a deadline, …", "When there is no deadline, …"], model: ["the Panic Monster appears, so the damage stays short-term", "the Panic Monster never appears, so the procrastination can go on for ever"], parts: [["panic|short|limited|contain|get(s)? done|finish|monster"], ["never|long|forever|for ever|endless|no panic|indefinite|nothing happens|goes on"]] },

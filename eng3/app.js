@@ -348,8 +348,12 @@ const RENDER = {
   lecture(ex, body) {
     const v = ex.video || {};
     let player = "";
+    // YouTube with start times per part = one player per part; otherwise one player for the whole recording
+    const perPart = v.type === "youtube" && ex.parts.some(p => p.start != null);
     if (v.type === "ted") {
       player = `<div class="player"><iframe src="https://embed.ted.com/talks/${encodeURIComponent(v.slug)}" title="${esc(ex.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe></div>`;
+    } else if (v.type === "youtube" && !perPart) {
+      player = `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0&cc_load_policy=0" title="${esc(ex.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
     }
     body.innerHTML = `<div class="card listen${player ? " sticky" : ""}">
         ${player}
@@ -358,7 +362,7 @@ const RENDER = {
     const inner = $(".lq", body);
     const parts = ex.parts.map(p => ({ title: p.title, intro: p.cue ? "▶ " + p.cue : "", text: [], questions: p.questions }));
     const r = RENDER.long({ ...ex, parts }, inner);
-    if (v.type === "youtube") {
+    if (perPart) {
       // one player per part that starts and stops automatically
       $all("section.part", inner).forEach((sec, i) => {
         const p = ex.parts[i];
