@@ -188,4 +188,59 @@ DATA.exercises.push(
       }
     ]
   }
+  ,{
+    id: "lis-sleep",
+    type: "lecture",
+    title: "What Happens When We Sleep?",
+    instructions: "You are going to listen to an episode of the BBC World Service programme What in the World, where the presenter Iqra Farooq talks to the science reporter Caroline Steel about sleep. You will also hear a sleep doctor, Jonathan Tam. The programme is played in three parts, just like in the national test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    video: { type: "youtube", id: "wv01kkwGzb8" },
+    pause: 60,
+    credit: "What in the World, BBC World Service (episode on sleep). Embedded from the BBC World Service YouTube channel.",
+    sourceUrl: "https://www.youtube.com/watch?v=wv01kkwGzb8",
+    parts: [
+      {
+        title: "Part 1",
+        end: 251,   // 4:11 – just before the sleep doctor is introduced
+        questions: [
+          { kind: "mc", q: "What kind of sleeper is Caroline?", options: ["She falls asleep easily but wakes up too early", "She finds it hard both to fall asleep and to get back to sleep", "She can only sleep well when she is travelling", "She only sleeps badly during the summer"], answer: 1 },
+          { kind: "short", q: "Give one thing Caroline uses to help her sleep or wake up.", model: "An eye mask / earplugs / a lamp that imitates the sunrise.", accept: ["mask", "ear ?plug|plugs", "lamp|light|sunrise"] },
+          { kind: "mc", q: "What does Caroline mean when she calls sleep “partly a genetic lottery”?", options: ["Some people inherit a special talent for sleeping anywhere", "How easily we fall asleep depends partly on the genes we are born with", "Sleep problems are mainly passed on from our parents", "Scientists have found the one gene that controls sleep"], answer: 1 },
+          { kind: "short", q: "How can the way a person grew up affect their sleep as an adult?", model: "If they felt unsafe or were neglected as children, they may have become constantly alert, which makes it hard to fall asleep.", accept: ["unsafe|neglect|not safe|danger|insecure", "alert|awake|watchful|on guard|vigilan|tense"] },
+          { kind: "mc", q: "What happens to the brain cells in the hypothalamus at night?", options: ["They become more active to prepare us for dreaming", "They slow down body functions such as heart rate and temperature", "They start producing more adenosine", "They react more strongly to noise from outside"], answer: 1 },
+          { kind: "short", q: "What does adenosine do?", model: "It builds up in the brain while we are awake and makes us feel the need to sleep.", accept: ["tired|sleep|pressure|need|drows", "build|accumul|increase|collect"] }
+        ]
+      },
+      {
+        title: "Part 2",
+        end: 501,   // 8:21 – just before the question about sleep advice
+        questions: [
+          { kind: "short", q: "Give one consequence of not sleeping enough, according to the sleep doctor.", model: "We cannot process the day or store new memories / our immune system works less well / toxins are not removed from the brain.", accept: ["memor|process", "immun|cold|vaccin|\\bill|sick|infection", "toxin|alzheimer|dementia|waste"] },
+          { kind: "mc", q: "Why, according to the sleep doctor, do we feel so exhausted after a bad night?", options: ["The body is punishing us for staying up", "The brain wants to make sure we sleep more next time", "Toxins are still building up in the brain", "The immune system is working much harder"], answer: 1 },
+          { kind: "mc", q: "What was the sleep lab like?", options: ["It was kept cool to stop people from sleeping too deeply", "Everything was designed for sleeping, apart from the equipment on her head", "It was noisy because of the other people being tested", "It was part of a large hospital in London"], answer: 1 },
+          { kind: "mc", q: "What happened during Caroline’s night in the sleep lab?", options: ["She slept unusually well for once", "She kept drifting off but never really fell asleep", "The electrodes stopped working during the night", "She dreamt that she was being watched"], answer: 1 },
+          { kind: "pair", q: "What does the scientist from the University of Oxford suggest about the stages of sleep?", labels: ["How many there are:", "In what order we go through them:"], model: ["perhaps as many as 19", "not necessarily one after the other – there may be many different routes"], parts: [["19|nineteen|more|many"], ["order|random|not.*(one after|in order|sequence)|different (route|way|order)|jump|skip|mix"]] },
+          { kind: "mc", q: "Why can waking up sometimes feel so unpleasant?", options: ["Because the alarm is too loud", "Because you are woken up in a deep stage of sleep", "Because you went to bed after three in the morning", "Because you have slept for too long"], answer: 1 }
+        ]
+      },
+      {
+        title: "Part 3",
+        questions: [
+          { kind: "short", q: "Give one thing Caroline says you can change about your bedroom to sleep better.", model: "Make it dark (or use an eye mask) / make it quiet (or use earplugs) / keep it at about 19 degrees.", accept: ["dark|mask", "quiet|ear ?plug|noise", "19|nineteen|temperature|cool|\\bfan\\b|window"] },
+          { kind: "mc", q: "What does Caroline suggest for people who lie awake with racing thoughts?", options: ["Doing some exercise late in the evening", "Doing something before bed that takes your mind somewhere else", "Writing down all your worries in a list", "Having a warm drink just before bed"], answer: 1 },
+          { kind: "short", q: "Why can caffeine stop you from falling asleep?", model: "It blocks the receptors for adenosine – the chemical that makes us feel tired.", accept: ["adenosine", "block|stops? (the )?(chemical|signal|tired)|prevent"] },
+          { kind: "mc", q: "What does the sleep doctor advise people who lie awake in bed for a long time?", options: ["Stay in bed and try to relax", "Get up and do something somewhere else until you feel sleepy", "Always go to bed at exactly the same time", "Watch TV in bed until you feel tired"], answer: 1 },
+          { kind: "short", q: "When should you see a doctor about your sleep, according to the sleep doctor?", model: "If you have slept badly for more than three months.", accept: ["three months|3 months"] },
+          { kind: "mc", q: "Why had Caroline been sleeping so badly?", options: ["She had been drinking too much coffee in general", "She had mixed up her ordinary and her decaffeinated coffee", "She had stopped drinking coffee completely", "She had been working nights on the programme"], answer: 1 }
+        ]
+      },
+      {
+        title: "After listening to the whole programme",
+        noAudio: true,
+        questions: [
+          { kind: "mc", q: "What is the main purpose of the programme?", options: ["To recommend products that help people sleep", "To explain why we sleep as we do and how we can sleep better", "To report on a new medicine against sleeplessness", "To warn people against drinking coffee"], answer: 1 },
+          { kind: "mc", q: "How could the tone of the programme best be described?", options: ["Light and personal, but still informative", "Strictly scientific and formal", "Critical and alarming", "Sad and serious"], answer: 0 }
+        ]
+      }
+    ]
+  }
 );
