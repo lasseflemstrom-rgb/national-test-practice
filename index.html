@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>National Test Practice</title>
+<meta name="claude:search" content="Start page for a practice site for the Swedish national test in English. Students pick a course and practise reading and language use tasks that mark themselves.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1d2433; background: #f5f7fb; line-height: 1.55; }
+  header { background: #2b3445; color: #fff; padding: 34px 20px 28px; text-align: center; }
+  header h1 { margin: 0; font-size: 1.8rem; }
+  header p { margin: 6px 0 0; opacity: .85; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .course { display: block; background: #fff; border-radius: 12px; padding: 22px; text-decoration: none; color: inherit; border: 1px solid #d9e0ea; border-top: 8px solid var(--c); transition: box-shadow .15s, transform .15s; }
+  a.course:hover { box-shadow: 0 4px 14px rgba(0,0,0,.1); transform: translateY(-2px); }
+  .course h2 { margin: 0 0 6px; color: var(--c); }
+  .course p { margin: 0; color: #5b6577; }
+  .soon { opacity: .55; }
+  .tag { display: inline-block; margin-top: 10px; font-size: .8rem; background: #eef0f3; padding: 2px 8px; border-radius: 20px; }
+  footer { text-align: center; color: #5b6577; font-size: .85rem; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>National Test Practice</h1>
+  <p>Practise reading and language use for the national test in English</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="course" href="eng1/" style="--c:#1f5fae">
+      <h2>English 1</h2>
+      <p>Reading and language use</p>
+    </a>
+    <a class="course" href="eng2/" style="--c:#2e7d4f">
+      <h2>English 2</h2>
+      <p>Reading and language use</p>
+    </a>
+    <a class="course" href="eng3/" style="--c:#c2463d">
+      <h2>English 3</h2>
+      <p>Reading and language use</p>
+    </a>
+  </div>
+</main>
+<footer>Practice tasks written in the style of the national test. Not official test material.</footer>
+</body>
+</html>

@@ -1,0 +1,575 @@
+// ============================================================
+// National Test Practice – English 3 – app logic
+// You normally only need to edit data.js.
+// ============================================================
+
+const STORE = "np-eng3-v1";
+const LETTERS = ["A", "B", "C", "D", "E", "F"];
+// Letters used in the word list, as in the real test (no J, Q, V, Z)
+const WORD_LETTERS = "ABCDEFGHIKLMNOPRSTUWXY".split("");
+
+// ---------- storage ----------
+function loadScores() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
+}
+function saveScore(id, score, max) {
+  const s = loadScores();
+  const prev = s[id];
+  s[id] = { best: prev ? Math.max(prev.best, score) : score, last: score, max };
+  try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
+}
+function resetAllScores() {
+  try { localStorage.removeItem(STORE); } catch (e) {}
+}
+
+// ---------- helpers ----------
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function norm(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[‘’ʼ`]/g, "'")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s.,!?;:"]+|[\s.,!?;:"]+$/g, "")
+    .trim();
+}
+function sameWord(input, answers) {
+  const n = norm(input);
+  return n !== "" && answers.some(a => norm(a) === n);
+}
+function matchesAny(input, patterns) {
+  const n = norm(input);
+  if (n.length < 2) return false;
+  return patterns.some(p => new RegExp(p, "i").test(n));
+}
+function paras(arr) {
+  return arr.map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+}
+function $(sel, root = document) { return root.querySelector(sel); }
+function $all(sel, root = document) { return [...root.querySelectorAll(sel)]; }
+
+// ---------- routing ----------
+const app = document.getElementById("app");
+window.addEventListener("hashchange", route);
+document.addEventListener("DOMContentLoaded", route);
+
+function route() {
+  const id = location.hash.replace("#", "");
+  const ex = DATA.exercises.find(e => e.id === id);
+  if (ex) renderExercise(ex); else renderHome();
+  window.scrollTo(0, 0);
+}
+
+// ---------- home page ----------
+function renderHome() {
+  const scores = loadScores();
+  let html = `
+    <section class="intro card">
+      <h2>Welcome!</h2>
+      <p>Here you can practise for the national test in English 3. The tasks look like the ones in the real test.</p>
+      <ul>
+        <li>Choose a task below.</li>
+        <li>Answer all the questions. Then click <b>Check my answers</b>.</li>
+        <li>Your best score is saved in this browser.</li>
+      </ul>
+    </section>`;
+
+  for (const cat of DATA.categories) {
+    html += `<section class="category"><h2>${esc(cat.title)} <span class="sv">${esc(cat.sv)}</span></h2>`;
+    for (const t of cat.types) {
+      const exs = DATA.exercises.filter(e => e.type === t.id);
+      if (!exs.length) continue;
+      html += `<div class="type"><h3>${esc(t.title)}</h3><p class="desc">${esc(t.desc)}</p><div class="grid">`;
+      for (const ex of exs) {
+        const sc = scores[ex.id];
+        const badge = sc
+          ? `<span class="badge ${level(sc.best, sc.max)}">Best: ${sc.best} / ${sc.max}</span>`
+          : `<span class="badge new">Not tried</span>`;
+        html += `<a class="excard" href="#${ex.id}"><span class="extitle">${esc(ex.title)}</span>${badge}</a>`;
+      }
+      html += `</div></div>`;
+    }
+    html += `</section>`;
+  }
+  html += `<p class="reset-row"><button class="link" id="resetAll">Clear all my saved scores</button></p>`;
+  app.innerHTML = html;
+  $("#resetAll").onclick = () => {
+    if (confirmReset()) { resetAllScores(); renderHome(); }
+  };
+}
+function confirmReset() {
+  // simple inline confirm without browser dialogs
+  const btn = $("#resetAll");
+  if (btn.dataset.armed) return true;
+  btn.dataset.armed = "1";
+  btn.textContent = "Click again to clear all scores";
+  return false;
+}
+
+// ---------- exercise page ----------
+function renderExercise(ex) {
+  const type = DATA.categories.flatMap(c => c.types.map(t => ({ ...t, cat: c }))).find(t => t.id === ex.type);
+  app.innerHTML = `
+    <a class="back" href="#">&larr; All tasks</a>
+    <div class="exhead">
+      <span class="crumb">${esc(type.cat.title)} &middot; ${esc(type.title)}</span>
+      <h2>${esc(ex.title)}</h2>
+      <p class="instr">${esc(ex.instructions)}</p>
+    </div>
+    <div id="exbody"></div>
+    <div class="actions">
+      <button class="primary" id="checkBtn">Check my answers</button>
+      <button id="showBtn" hidden>Show correct answers</button>
+      <button id="retryBtn" hidden>Try again</button>
+    </div>
+    <div id="result" class="result" hidden></div>`;
+
+  const body = $("#exbody");
+  const r = RENDER[ex.type](ex, body);
+
+  const state = { checked: false };
+  function updateResult() {
+    const { score, max } = r.score();
+    const pct = Math.round((score / max) * 100);
+    const res = $("#result");
+    res.hidden = false;
+    res.innerHTML = `<div class="big ${level(score, max)}">${score} / ${max}</div><div>${message(pct)}</div>`;
+    saveScore(ex.id, score, max);
+  }
+  r.onChange = () => { if (state.checked) updateResult(); };
+
+  $("#checkBtn").onclick = () => {
+    state.checked = true;
+    r.check();
+    updateResult();
+    $("#checkBtn").hidden = true;
+    $("#showBtn").hidden = false;
+    $("#retryBtn").hidden = false;
+    $("#result").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  $("#showBtn").onclick = () => { r.reveal(); $("#showBtn").hidden = true; };
+  $("#retryBtn").onclick = () => renderExercise(ex);
+}
+
+// Colour level based on the usual national test grade limits:
+// under 35 % = not passed, 35 % = E, 50 % = D, 65 % = C, 80 % = B, 90 % = A
+function level(score, max) {
+  const pct = max ? (score / max) * 100 : 0;
+  if (pct >= 90) return "lv5";
+  if (pct >= 80) return "lv4";
+  if (pct >= 65) return "lv3";
+  if (pct >= 50) return "lv2";
+  if (pct >= 35) return "lv1";
+  return "lv0";
+}
+
+function message(pct) {
+  if (pct === 100) return "Excellent! Everything is correct.";
+  if (pct >= 80) return "Very good! Look at the questions marked in red.";
+  if (pct >= 60) return "Good work. Read the text again and look at what you missed.";
+  return "Keep practising. Look at the correct answers and try again later.";
+}
+
+// ---------- shared question builders ----------
+let qCounter = 0;
+
+function shuffled(n) {
+  const a = [...Array(n).keys()];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+// Options are shown in a new random order every time, so the right answer is not always in the same place.
+function mcHTML(q, num) {
+  const name = "q" + (++qCounter);
+  const order = shuffled(q.options.length);
+  return `<div class="q mc" data-answer="${q.answer}">
+    <div class="qtext"><span class="num">${num}</span>${esc(q.q)}</div>
+    <div class="opts">${order.map((orig, pos) => `
+      <label class="opt"><input type="radio" name="${name}" value="${orig}"><span class="letter">${LETTERS[pos]}</span><span>${esc(q.options[orig])}</span></label>`).join("")}
+    </div>
+    <div class="fb"></div>
+  </div>`;
+}
+function checkMC(el) {
+  const ans = +el.dataset.answer;
+  const chosen = $("input:checked", el);
+  const ok = chosen && +chosen.value === ans;
+  el.classList.add(ok ? "correct" : "wrong");
+  $all("input", el).forEach(i => (i.disabled = true));
+  return ok ? 1 : 0;
+}
+function revealMC(el) {
+  const ans = +el.dataset.answer;
+  const inp = $(`input[value="${ans}"]`, el);
+  if (inp) inp.closest(".opt").classList.add("right-answer");
+}
+
+// short answer: keyword check + model answer + "count it" override
+function shortHTML(q, num) {
+  if (q.kind === "pair") {
+    return `<div class="q short pair">
+      <div class="qtext"><span class="num">${num}</span>${esc(q.q)} <span class="pts">(1 point – both parts needed)</span></div>
+      <label class="pairlabel">${esc(q.labels[0])}</label>
+      <input type="text" class="sa" autocomplete="off" spellcheck="false">
+      <label class="pairlabel">${esc(q.labels[1])}</label>
+      <input type="text" class="sa" autocomplete="off" spellcheck="false">
+      <div class="fb"></div>
+    </div>`;
+  }
+  if (q.kind === "short2") {
+    return `<div class="q short two">
+      <div class="qtext"><span class="num">${num}</span>${esc(q.q)} <span class="pts">(2 points)</span></div>
+      <input type="text" class="sa" autocomplete="off" spellcheck="false" placeholder="Example 1">
+      <input type="text" class="sa" autocomplete="off" spellcheck="false" placeholder="Example 2">
+      <div class="fb"></div>
+    </div>`;
+  }
+  return `<div class="q short">
+    <div class="qtext"><span class="num">${num}</span>${esc(q.q)}</div>
+    <input type="text" class="sa" autocomplete="off" spellcheck="false" placeholder="Write a few words">
+    <div class="fb"></div>
+  </div>`;
+}
+function checkShort(el, q, onChange) {
+  const inputs = $all("input.sa", el);
+  inputs.forEach(i => (i.disabled = true));
+  let pts = 0, max = 1;
+  if (q.kind === "pair") {
+    const ok = inputs.map((inp, k) => matchesAny(inp.value, q.parts[k]));
+    ok.forEach((o, k) => inputs[k].classList.add(o ? "ok" : "bad"));
+    pts = ok.every(Boolean) ? 1 : 0;
+  } else if (q.kind === "short2") {
+    max = 2;
+    const used = new Set();
+    for (const inp of inputs) {
+      const idx = q.parts.findIndex((p, k) => !used.has(k) && matchesAny(inp.value, p));
+      if (idx >= 0) { used.add(idx); pts++; inp.classList.add("ok"); } else inp.classList.add("bad");
+    }
+  } else {
+    pts = matchesAny(inputs[0].value, q.accept) ? 1 : 0;
+  }
+  el.dataset.pts = pts;
+  el.dataset.max = max;
+  setShortState(el, pts, max);
+  const model = q.kind === "pair"
+    ? q.labels.map((l, k) => `${l} ${q.model[k]}`).join(" — ")
+    : Array.isArray(q.model) ? q.model.join(" / ") : q.model;
+  const fb = $(".fb", el);
+  fb.innerHTML = `<div class="model"><b>Example of a correct answer:</b> ${esc(model)}</div>`;
+  if (pts < max) {
+    const b = document.createElement("button");
+    b.className = "small";
+    b.textContent = "My answer means the same – count it";
+    b.onclick = () => {
+      el.dataset.pts = max;
+      setShortState(el, max, max);
+      inputs.forEach(i => { i.classList.remove("bad"); i.classList.add("ok"); });
+      b.remove();
+      onChange && onChange();
+    };
+    fb.appendChild(b);
+  }
+}
+function setShortState(el, pts, max) {
+  el.classList.remove("correct", "wrong", "partly");
+  el.classList.add(pts === max ? "correct" : pts > 0 ? "partly" : "wrong");
+}
+
+// ---------- renderers per task type ----------
+const RENDER = {
+
+  // Short news texts with MC questions
+  news(ex, body) {
+    qCounter = 0;
+    let n = 0, html = "";
+    for (const it of ex.items) {
+      html += `<article class="card news"><h3>${esc(it.title)}</h3><div class="text">${paras(it.text)}</div>
+        <div class="qs">${it.questions.map(q => mcHTML(q, ++n)).join("")}</div></article>`;
+    }
+    body.innerHTML = html;
+    const r = {
+      score() {
+        const qs = $all(".q.mc", body);
+        return { score: qs.filter(q => q.classList.contains("correct")).length, max: qs.length };
+      },
+      check() { $all(".q.mc", body).forEach(checkMC); },
+      reveal() { $all(".q.mc", body).forEach(revealMC); }
+    };
+    return r;
+  },
+
+  // Longer text in parts, mixed MC and short answers
+  long(ex, body) {
+    qCounter = 0;
+    let n = 0, html = "";
+    const qList = [];
+    for (const part of ex.parts) {
+      html += `<section class="card part"><h3>${esc(part.title)}</h3>`;
+      if (part.intro) html += `<p class="partintro">${esc(part.intro)}</p>`;
+      if (part.text.length) html += `<div class="text long">${paras(part.text)}</div>`;
+      html += `<div class="qs">`;
+      for (const q of part.questions) {
+        n++;
+        qList.push(q);
+        html += q.kind === "mc" ? mcHTML(q, n) : shortHTML(q, n);
+      }
+      html += `</div></section>`;
+    }
+    body.innerHTML = html;
+    const els = () => $all(".q", body);
+    const r = {
+      score() {
+        let s = 0, m = 0;
+        els().forEach((el, i) => {
+          const q = qList[i];
+          if (q.kind === "mc") { m += 1; s += el.classList.contains("correct") ? 1 : 0; }
+          else { m += q.kind === "short2" ? 2 : 1; s += +(el.dataset.pts || 0); }
+        });
+        return { score: s, max: m };
+      },
+      check() {
+        els().forEach((el, i) => {
+          const q = qList[i];
+          if (q.kind === "mc") checkMC(el); else checkShort(el, q, () => r.onChange());
+        });
+      },
+      reveal() {
+        els().forEach((el, i) => { if (qList[i].kind === "mc") revealMC(el); });
+      }
+    };
+    return r;
+  },
+
+  // Listening – an embedded official player plus questions in parts
+  lecture(ex, body) {
+    const v = ex.video || {};
+    let player = "";
+    if (v.type === "ted") {
+      player = `<div class="player"><iframe src="https://embed.ted.com/talks/${encodeURIComponent(v.slug)}" title="${esc(ex.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe></div>`;
+    }
+    body.innerHTML = `<div class="card listen${player ? " sticky" : ""}">
+        ${player}
+        <p class="credit">${esc(ex.credit || "")}${ex.sourceUrl ? ` · <a href="${esc(ex.sourceUrl)}" target="_blank" rel="noopener">Open the recording in a new tab</a> if the player does not load.` : ""}</p>
+      </div><div class="lq"></div>`;
+    const inner = $(".lq", body);
+    const parts = ex.parts.map(p => ({ title: p.title, intro: p.cue ? "▶ " + p.cue : "", text: [], questions: p.questions }));
+    const r = RENDER.long({ ...ex, parts }, inner);
+    if (v.type === "youtube") {
+      // one player per part that starts and stops automatically
+      $all("section.part", inner).forEach((sec, i) => {
+        const p = ex.parts[i];
+        if (p.start == null) return;
+        const div = document.createElement("div");
+        div.className = "player";
+        div.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?start=${p.start}${p.end ? "&end=" + p.end : ""}&rel=0&cc_load_policy=0" title="${esc(ex.title)} – ${esc(p.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+        sec.insertBefore(div, $(".qs", sec));
+      });
+    }
+    return r;
+  },
+
+  // Articles use the same renderer as longer texts
+  articles(ex, body) { return RENDER.long(ex, body); },
+
+  // Rephrase – 3 to 5 words, must include the given word
+  rephrase(ex, body) {
+    const ex1 = (ex.examples || []).map(e => `
+      <div class="example"><div>${esc(e.sentence)}</div><div class="key">${esc(e.key)}</div>
+      <div>${esc(e.before)} <u><i>${esc(e.answer)}</i></u> ${esc(e.after)}</div></div>`).join("");
+    body.innerHTML = (ex1 ? `<div class="card examples"><h3>Example</h3>${ex1}</div>` : "") +
+      `<div class="card">${ex.items.map((it, i) => `
+        <div class="q reph" data-i="${i}">
+          <div class="qtext"><span class="num">${i + 1}</span>${esc(it.sentence)}</div>
+          <div class="key">${esc(it.key)}</div>
+          <div class="sent">${esc(it.before)} <input type="text" class="gap wide" autocomplete="off" spellcheck="false" autocapitalize="off"> ${esc(it.after)}</div>
+          <div class="fb"></div>
+        </div>`).join("")}</div>`;
+    const els = () => $all(".q.reph", body);
+    const r = {
+      score() { return { score: els().filter(e => e.classList.contains("correct")).length, max: els().length }; },
+      check() {
+        els().forEach(el => {
+          const it = ex.items[+el.dataset.i];
+          const inp = $("input", el);
+          const val = norm(inp.value);
+          const words = val ? val.split(" ") : [];
+          const count = words.length + words.filter(w => /'(s|d|ll|re|ve|m)$|n't$/.test(w)).length;
+          const hasKey = words.some(w => w.replace(/[^a-z']/g, "").replace(/n't$|'(s|d|ll|re|ve|m)$/, "") === it.key.toLowerCase());
+          const ok = it.answers.some(a => norm(a) === val);
+          inp.disabled = true;
+          inp.classList.add(ok ? "ok" : "bad");
+          el.classList.add(ok ? "correct" : "wrong");
+          const fb = $(".fb", el);
+          let msg = "";
+          if (!ok) {
+            if (!val) msg = "";
+            else if (!hasKey) msg = `You must use the word <b>${esc(it.key)}</b> without changing it. `;
+            else if (count < 3 || count > 5) msg = `Use between three and five words (you used ${count}). `;
+          }
+          fb.innerHTML = `${msg ? `<div>${msg}</div>` : ""}<div class="model"><b>Example of a correct answer:</b> ${esc(it.before)} <u>${esc(it.answers[0])}</u> ${esc(it.after)}</div>`;
+          if (!ok && val && hasKey && count >= 3 && count <= 5) {
+            const b = document.createElement("button");
+            b.className = "small";
+            b.textContent = "My answer means the same – count it";
+            b.onclick = () => {
+              el.classList.remove("wrong"); el.classList.add("correct");
+              inp.classList.remove("bad"); inp.classList.add("ok");
+              b.remove(); r.onChange && r.onChange();
+            };
+            fb.appendChild(b);
+          }
+        });
+      },
+      reveal() {
+        els().forEach(el => {
+          const it = ex.items[+el.dataset.i];
+          if (el.classList.contains("wrong") || it.answers.length > 1) {
+            const m = $(".model", el);
+            if (m) m.innerHTML = `<b>Accepted answers:</b> ${it.answers.map(esc).join(" / ")}`;
+          }
+        });
+      }
+    };
+    return r;
+  },
+
+  // Word explanations – choose the word from a lettered list
+  words(ex, body) {
+    const list = ex.words.map((w, i) => ({ letter: WORD_LETTERS[i], word: w }));
+    const opts = `<option value="">–</option>` + list.map(l => `<option value="${esc(l.word)}">${l.letter}&nbsp;&nbsp;${esc(l.word)}</option>`).join("");
+    body.innerHTML = `
+      <div class="wordsLayout">
+        <div class="card wordlist"><h3>Words</h3><ul>${list.map(l => `<li><b>${l.letter}</b> ${esc(l.word)}</li>`).join("")}</ul></div>
+        <div class="card defs">${ex.items.map((it, i) => `
+          <div class="q def" data-answer="${esc(it.answer)}">
+            <div class="qtext"><span class="num">${i + 1}</span>${esc(it.def)}</div>
+            <select>${opts}</select>
+            <div class="fb"></div>
+          </div>`).join("")}
+        </div>
+      </div>`;
+    const els = () => $all(".q.def", body);
+    return {
+      score() { return { score: els().filter(e => e.classList.contains("correct")).length, max: els().length }; },
+      check() {
+        els().forEach(el => {
+          const sel = $("select", el);
+          const ok = sel.value === el.dataset.answer;
+          el.classList.add(ok ? "correct" : "wrong");
+          sel.disabled = true;
+        });
+      },
+      reveal() {
+        els().forEach(el => {
+          if (el.classList.contains("wrong")) {
+            const l = list.find(x => x.word === el.dataset.answer);
+            $(".fb", el).innerHTML = `Correct answer: <b>${l.letter} ${esc(l.word)}</b>`;
+          }
+        });
+      }
+    };
+  },
+
+  // One-word gaps in separate sentences
+  owg(ex, body) {
+    body.innerHTML = `<div class="card">${ex.items.map((it, i) => {
+      const [a, b] = it.text.split("___");
+      return `<div class="q gapq" data-i="${i}">
+        <div class="qtext"><span class="num">${i + 1}</span><span class="sent">${esc(a).replace(/\n/g, "<br>")}<input type="text" class="gap" autocomplete="off" spellcheck="false" autocapitalize="off">${esc(b || "").replace(/\n/g, "<br>")}</span></div>
+        <div class="fb"></div>
+      </div>`;
+    }).join("")}</div>`;
+    const els = () => $all(".q.gapq", body);
+    return {
+      score() { return { score: els().filter(e => e.classList.contains("correct")).length, max: els().length }; },
+      check() {
+        els().forEach(el => {
+          const it = ex.items[+el.dataset.i];
+          const inp = $("input", el);
+          const ok = sameWord(inp.value, it.answers);
+          el.classList.add(ok ? "correct" : "wrong");
+          inp.classList.add(ok ? "ok" : "bad");
+          inp.disabled = true;
+        });
+      },
+      reveal() {
+        els().forEach(el => {
+          const it = ex.items[+el.dataset.i];
+          const label = it.answers.length > 1 ? "Possible answers" : "Correct answer";
+          $(".fb", el).innerHTML = `${label}: <b>${it.answers.map(esc).join(" / ")}</b>`;
+        });
+      }
+    };
+  },
+
+  // Text with gaps – write one word
+  cloze(ex, body) {
+    const html = ex.text.map(p => `<p>${esc(p).replace(/\[(\d+)\]/g, (m, n) =>
+      `<span class="gapwrap" data-n="${n}"><span class="gapnum">${n}</span><input type="text" class="gap" autocomplete="off" spellcheck="false" autocapitalize="off"></span>`)}</p>`).join("");
+    body.innerHTML = `<div class="card text cloze">${html}</div><div class="card keylist" id="key" hidden></div>`;
+    const gaps = () => $all(".gapwrap", body);
+    const r = {
+      score() { return { score: gaps().filter(g => g.classList.contains("ok")).length, max: gaps().length }; },
+      check() {
+        gaps().forEach(g => {
+          const inp = $("input", g);
+          const ok = sameWord(inp.value, ex.answers[g.dataset.n]);
+          g.classList.add(ok ? "ok" : "bad");
+          inp.disabled = true;
+        });
+      },
+      reveal() {
+        gaps().forEach(g => {
+          if (g.classList.contains("bad")) {
+            const s = document.createElement("span");
+            s.className = "correction";
+            s.textContent = ex.answers[g.dataset.n][0];
+            g.appendChild(s);
+          }
+        });
+        const key = $("#key");
+        key.hidden = false;
+        key.innerHTML = `<h3>All accepted answers</h3><ol>${Object.keys(ex.answers).map(n =>
+          `<li value="${n}">${ex.answers[n].map(esc).join(" / ")}</li>`).join("")}</ol>`;
+      }
+    };
+    return r;
+  },
+
+  // Text with gaps – choose A, B, C or D
+  mccloze(ex, body) {
+    const html = ex.text.map(p => `<p>${esc(p).replace(/\[(\d+)\]/g, (m, n) => {
+      const g = ex.gaps[n];
+      return `<span class="gapwrap" data-n="${n}"><span class="gapnum">${n}</span><select class="gapsel"><option value="">…</option>${
+        g.options.map((o, i) => `<option value="${i}">${LETTERS[i]}&nbsp; ${esc(o)}</option>`).join("")}</select></span>`;
+    })}</p>`).join("");
+    body.innerHTML = `<div class="card text cloze">${html}</div>`;
+    const gaps = () => $all(".gapwrap", body);
+    return {
+      score() { return { score: gaps().filter(g => g.classList.contains("ok")).length, max: gaps().length }; },
+      check() {
+        gaps().forEach(g => {
+          const sel = $("select", g);
+          const ok = sel.value !== "" && +sel.value === ex.gaps[g.dataset.n].answer;
+          g.classList.add(ok ? "ok" : "bad");
+          sel.disabled = true;
+        });
+      },
+      reveal() {
+        gaps().forEach(g => {
+          if (g.classList.contains("bad")) {
+            const gap = ex.gaps[g.dataset.n];
+            const s = document.createElement("span");
+            s.className = "correction";
+            s.textContent = LETTERS[gap.answer] + " " + gap.options[gap.answer];
+            g.appendChild(s);
+          }
+        });
+      }
+    };
+  }
+};
