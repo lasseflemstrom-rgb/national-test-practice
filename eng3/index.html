@@ -124,6 +124,8 @@
   .lpanel { position: fixed; right: 16px; top: 16px; width: 320px; z-index: 20; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
   .lpanel .player { margin-bottom: 10px; }
   .player.locked .shield { position: absolute; inset: 0; z-index: 2; }
+  .player.tapme { outline: 4px solid #c2463d; outline-offset: 2px; animation: tapPulse 1.2s ease-in-out infinite; }
+  @keyframes tapPulse { 50% { outline-color: #f0a59f; } }
   .lstatus .phase { font-size: .95rem; margin-bottom: 4px; }
   .lstatus .timer { font-size: 1.6rem; font-weight: 700; color: var(--blue-dark); font-variant-numeric: tabular-nums; }
   .lstatus .bar { height: 6px; background: var(--blue-light); border-radius: 3px; overflow: hidden; margin: 6px 0 10px; }
@@ -140,6 +142,19 @@
     .lpanel .credit { grid-column: 1 / -1; margin: 0; }
   }
   @media (max-width: 560px) { .lpanel { grid-template-columns: 1fr; } }
+  .topics ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 3px 12px; }
+  .topics b { color: var(--blue-dark); display: inline-block; width: 18px; }
+  .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px 14px; }
+  .topicq { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px; padding: 6px 8px; margin: 2px 0; }
+  .topicq .qtext { margin: 0; }
+  .topicq select { width: 100%; }
+  .topicq .fb { grid-column: 1 / -1; }
+  .q.example { padding: 6px 8px; }
+  .q.now { background: var(--blue-light); border-color: var(--blue); }
+  .exans { display: none; margin-top: 4px; }
+  .exans.show { display: block; }
+  .fb details { margin-top: 6px; }
+  .fb summary { cursor: pointer; color: var(--blue-dark); }
   .correction { color: var(--green); font-weight: 700; margin-left: 2px; }
   .keylist ol { columns: 2; margin: 0; }
   .wordsLayout { display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start; }
@@ -176,6 +191,7 @@
 <script src="data-reading.js"></script>
 <script src="data-usage.js"></script>
 <script src="data-listening.js"></script>
+<script src="data-topics.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -379,6 +379,9 @@ const RENDER = {
     return r;
   },
 
+  // What's the topic? – short clips read by the computer, matched to topics
+  topic(ex, body) { return topicTestMode(ex, body); },
+
   // Articles use the same renderer as longer texts
   articles(ex, body) { return RENDER.long(ex, body); },
 
@@ -661,6 +664,23 @@ function listeningTestMode(ex, body) {
   const phase = $(".phase", body), timer = $(".timer", body), bar = $(".bar span", body);
   const startBtn = $("#lstart", body), skipBtn = $("#lskip", body);
   let player = null, ready = false, stepIdx = -1, tick = null, stopped = false;
+  let ytState = -1, priming = false, watchdog = null;
+  const playerBox = $(".player", body);
+  // Phones only allow playback that started from a tap. If a clip does not start,
+  // the shield is lifted so the student can tap the video itself.
+  function needTap(msg) {
+    playerBox.classList.remove("locked");
+    playerBox.classList.add("tapme");
+    phase.innerHTML = msg;
+  }
+  function relock() {
+    playerBox.classList.add("locked");
+    playerBox.classList.remove("tapme");
+  }
+  function watch(msg) {
+    clearTimeout(watchdog);
+    watchdog = setTimeout(() => { if (!stopped && ytState !== 1 && ytState !== 3) needTap(msg); }, 2500);
+  }
 
   function setActive(i) {
     sections.forEach((s, k) => s.classList.toggle("active", k === i));
@@ -681,7 +701,7 @@ function listeningTestMode(ex, body) {
   }
   function next() {
     if (stopped) return;
-    clear();
+    clear(); clearTimeout(watchdog);
     stepIdx++;
     const st = steps[stepIdx];
     if (!st) return finish();
@@ -696,6 +716,7 @@ function listeningTestMode(ex, body) {
       $(".lstatus", body).classList.add("playing");
       phase.innerHTML = `<b>${esc(ex.parts[st.i].title)}</b> – listen.`;
       timer.textContent = "";
+      watch(`<b>${esc(ex.parts[st.i].title)}</b> – <b>tap the video</b> to start the recording.`);
       player.seekTo(st.from, true);
       player.playVideo();
       tick = setInterval(() => {
@@ -726,6 +747,20 @@ function listeningTestMode(ex, body) {
       events: {
         onReady: () => { ready = true; startBtn.disabled = false; startBtn.textContent = "Start"; },
         onStateChange: e => {
+          ytState = e.data;
+          if (e.data === 1) {
+            clearTimeout(watchdog);
+            if (playerBox.classList.contains("tapme")) relock();
+            if (priming) {           // the player has been unlocked by the Start tap – stop and begin
+              priming = false;
+              player.pauseVideo(); player.seekTo(0, true); player.unMute();
+              phase.innerHTML = "";
+              next();
+              return;
+            }
+            const cur = steps[stepIdx];
+            if (cur && cur.kind === "play") phase.innerHTML = `<b>${esc(ex.parts[cur.i].title)}</b> – listen.`;
+          }
           const st = steps[stepIdx];
           if (e.data === 0 && st && st.kind === "play") next(); // recording ended
         }
@@ -735,12 +770,198 @@ function listeningTestMode(ex, body) {
     phase.innerHTML = `The player could not be loaded here. ${ex.sourceUrl ? `<a href="${esc(ex.sourceUrl)}" target="_blank" rel="noopener">Open the recording</a> and listen to it from start to finish.` : ""}`;
     startBtn.hidden = true;
   });
-  startBtn.onclick = () => { if (!ready) return; startBtn.hidden = true; next(); };
+  startBtn.onclick = () => {
+    if (!ready) return;
+    startBtn.hidden = true;
+    priming = true;
+    phase.innerHTML = "Starting the player…";
+    watch("Your browser needs one tap: <b>tap the video</b> to start the player. It will stop straight away.");
+    try { player.mute(); player.playVideo(); } catch (e) {}
+  };
 
   window.__cleanup = () => {
-    stopped = true; clear();
+    stopped = true; clear(); clearTimeout(watchdog);
     document.body.classList.remove("has-lpanel");
     try { if (player && player.destroy) player.destroy(); } catch (e) {}
   };
   return r;
+}
+
+
+// ============================================================
+// WHAT'S THE TOPIC? – clips read aloud with the browser's speech synthesis
+// ============================================================
+function getVoices() {
+  return new Promise(resolve => {
+    const synth = window.speechSynthesis;
+    if (!synth) return resolve([]);
+    let v = synth.getVoices();
+    if (v.length) return resolve(v);
+    const done = () => resolve(synth.getVoices());
+    synth.onvoiceschanged = done;
+    setTimeout(done, 1500);
+  });
+}
+function pickVoice(voices, lang) {
+  const en = voices.filter(v => /^en[-_]/i.test(v.lang));
+  const good = v => /natural|neural|premium|enhanced|google|daniel|karen|moira|samantha|serena|tessa|arthur|martha/i.test(v.name);
+  const same = en.filter(v => v.lang.replace("_", "-").toLowerCase() === lang.toLowerCase());
+  return same.find(good) || same[0] || en.find(good) || en[0] || null;
+}
+function speakText(text, voice) {
+  // split into sentences – long single utterances get cut off in some browsers
+  const parts = text.match(/[^.!?]+[.!?]+["”’]?\s*|[^.!?]+$/g) || [text];
+  return new Promise(resolve => {
+    const synth = window.speechSynthesis;
+    let i = 0;
+    const next = () => {
+      if (i >= parts.length || window.__topicStopped) return resolve();
+      const u = new SpeechSynthesisUtterance(parts[i++].trim());
+      if (voice) { try { u.voice = voice; } catch (e) {} u.lang = voice.lang; }
+      u.rate = 0.95;
+      u.onend = next; u.onerror = next;
+      synth.speak(u);
+    };
+    next();
+  });
+}
+function playAudioFile(src) {
+  return new Promise(resolve => {
+    const a = new Audio(src);
+    a.onended = resolve; a.onerror = resolve;
+    a.play().catch(resolve);
+    window.__topicAudio = a;
+  });
+}
+
+function topicTestMode(ex, body) {
+  const letters = Object.keys(ex.topics);
+  const opts = (used) => `<option value="">–</option>` + letters.map(l => `<option value="${l}">${l}&nbsp;&nbsp;${esc(ex.topics[l])}</option>`).join("");
+  body.innerHTML = `
+    <aside class="lpanel">
+      <div class="lstatus">
+        <div class="phase">Press <b>Start</b> when you are ready.</div>
+        <div class="timer"></div>
+        <div class="bar"><span></span></div>
+        <div class="lbtns">
+          <button class="primary" id="lstart">Start</button>
+          <button id="lskip" hidden>I’m ready – continue</button>
+        </div>
+      </div>
+      <p class="credit">The clips are read by your computer’s built-in voices.</p>
+    </aside>
+    <div class="card topics"><h3>What’s the topic?</h3>
+      <ul>${letters.map(l => `<li><b>${l}</b> ${esc(ex.topics[l])}</li>`).join("")}</ul>
+    </div>
+    <div class="card">
+      <div class="tgrid">${ex.clips.map((c, i) => `
+        <div class="q topicq" data-i="${i}">
+          <div class="qtext"><span class="num">${i + 1}</span></div>
+          <select>${opts()}</select>
+          <div class="fb"></div>
+        </div>`).join("")}</div>
+    </div>`;
+  document.body.classList.add("has-lpanel");
+
+  const sels = $all(".topicq select", body);
+  function refreshDisabled() {
+    const used = new Set(sels.map(s => s.value).filter(Boolean));
+    sels.forEach(s => [...s.options].forEach(o => { if (o.value) o.disabled = used.has(o.value) && s.value !== o.value; }));
+  }
+  sels.forEach(s => s.addEventListener("change", refreshDisabled));
+  refreshDisabled();
+
+  const phase = $(".phase", body), timer = $(".timer", body), bar = $(".bar span", body);
+  const startBtn = $("#lstart", body), skipBtn = $("#lskip", body);
+  const status = $(".lstatus", body);
+  let tick = null, stopped = false, voices = [];
+  window.__topicStopped = false;
+
+  function clear() { if (tick) { clearInterval(tick); tick = null; } }
+  function countdown(secs, label) {
+    return new Promise(resolve => {
+      status.classList.remove("playing");
+      const t0 = Date.now();
+      phase.innerHTML = label;
+      skipBtn.hidden = false;
+      const fin = () => { clear(); skipBtn.hidden = true; resolve(); };
+      const upd = () => {
+        const left = secs - (Date.now() - t0) / 1000;
+        timer.textContent = fmt(left);
+        bar.style.width = Math.min(100, (1 - left / secs) * 100) + "%";
+        if (left <= 0) fin();
+      };
+      upd(); tick = setInterval(upd, 250);
+      skipBtn.onclick = fin;
+    });
+  }
+  async function play(label, clip, announce) {
+    status.classList.add("playing");
+    phase.innerHTML = label;
+    if (announce) await speakText(announce, pickVoice(voices, "en-GB"));
+    if (stopped) return;
+    if (clip.audio) await playAudioFile(clip.audio);
+    else await speakText(clip.text, pickVoice(voices, clip.lang || "en-GB"));
+  }
+  function highlight(i) { $all(".q", body).forEach((q, k) => q.classList.toggle("now", k === i)); }
+
+  async function run() {
+    await countdown(ex.readTime || 40, "Read through the list of topics. Remember: you can only use each letter once.");
+    if (stopped) return;
+    const words = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+    for (let i = 0; i < ex.clips.length; i++) {
+      if (stopped) return;
+      highlight(i);
+      await play(`Speaker ${i + 1} – listen.`, ex.clips[i], `Number ${words[i] || i + 1}.`);
+      if (stopped) return;
+      await countdown(ex.gap || 20, `Choose the topic for speaker ${i + 1}.`);
+    }
+    highlight(-1);
+    await countdown(ex.checkTime || 60, "Check all your answers.");
+    if (stopped) return;
+    status.classList.remove("playing");
+    phase.innerHTML = "<b>Time is up.</b> Click <b>Check my answers</b> below.";
+    timer.textContent = ""; bar.style.width = "100%";
+    const cb = $("#checkBtn"); if (cb) cb.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  if (!window.speechSynthesis) {
+    phase.innerHTML = "Your browser cannot read text aloud. Try Chrome, Edge or Safari.";
+    startBtn.hidden = true;
+  } else {
+    startBtn.disabled = true; startBtn.textContent = "Loading voices…";
+    getVoices().then(v => { voices = v; startBtn.disabled = false; startBtn.textContent = "Start"; });
+  }
+  startBtn.onclick = () => {
+    startBtn.hidden = true;
+    // a short silent utterance inside the click unlocks speech on some browsers
+    try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+    run();
+  };
+
+  window.__cleanup = () => {
+    stopped = true; window.__topicStopped = true; clear();
+    try { speechSynthesis.cancel(); } catch (e) {}
+    try { if (window.__topicAudio) window.__topicAudio.pause(); } catch (e) {}
+    document.body.classList.remove("has-lpanel");
+  };
+
+  const els = () => $all(".q.topicq", body);
+  return {
+    score() { return { score: els().filter(e => e.classList.contains("correct")).length, max: els().length }; },
+    check() {
+      els().forEach(el => {
+        const sel = $("select", el);
+        const ok = sel.value === ex.clips[+el.dataset.i].answer;
+        el.classList.add(ok ? "correct" : "wrong");
+        sel.disabled = true;
+      });
+    },
+    reveal() {
+      els().forEach(el => {
+        const c = ex.clips[+el.dataset.i];
+        $(".fb", el).innerHTML = `${el.classList.contains("wrong") ? `Correct answer: <b>${c.answer} ${esc(ex.topics[c.answer])}</b><br>` : ""}<details><summary>Show what the speaker said</summary><p>${esc(c.text)}</p></details>`;
+      });
+    }
+  };
 }
