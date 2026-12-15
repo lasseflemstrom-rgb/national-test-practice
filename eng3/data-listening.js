@@ -12,7 +12,7 @@
 // (e.g. "After listening to the whole talk").
 // ============================================================
 
-DATA.categories.splice(1, 0, {
+DATA.categories.push({
   id: "listening",
   title: "Listening",
   sv: "Hörförståelse",
