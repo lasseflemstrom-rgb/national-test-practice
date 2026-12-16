@@ -44,7 +44,7 @@ DATA.exercises.push(
     title: "Kids on the Rock",
     audio: "audio/kids-on-the-rock.mp3",
     credit: LIS_CREDIT + " Programme: Weekend America © 2008 National Public Radio.",
-    instructions: "Listen to this radio programme in four parts from Weekend America and answer all the questions that follow each part, either by writing a few words or by choosing the best alternative A, B, C or D. There will be a pause after each part when you can answer the questions. You may take notes while you listen. You will hear the programme only ONCE so listen carefully. At the end you will have one minute to check all the answers.",
+    instructions: "Listen to this radio programme in four parts from Weekend America and answer all the questions that follow each part, either by writing a few words or by choosing the best alternative A, B, C or D. There will be a pause after each part when you can answer the questions. You will hear the programme only ONCE so listen carefully. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -93,7 +93,7 @@ DATA.exercises.push(
     title: "Thanksgiving",
     audio: "audio/thanksgiving.mp3",
     credit: LIS_CREDIT + " Programme: “Debunking Pilgrim Myths: The First Thanksgiving” by Nathaniel Philbrick, All Things Considered © 2006 National Public Radio.",
-    instructions: "You are going to listen to three parts of a programme about the first celebration of Thanksgiving. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions, either by writing a few words or by choosing the best alternative: A, B, C or D. You will hear the programme TWICE, the second time without any pauses. You can make notes while listening. At the end you will have one minute to check all the answers.",
+    instructions: "You are going to listen to three parts of a programme about the first celebration of Thanksgiving. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions, either by writing a few words or by choosing the best alternative: A, B, C or D. You will hear the programme TWICE, the second time without any pauses. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -162,7 +162,7 @@ DATA.exercises.push(
     title: "Working as a Logistician",
     audio: "audio/logistician.mp3",
     credit: LIS_CREDIT_12 + " Programme: Life Matters, reproduced by permission of the Australian Broadcasting Corporation and ABC Online © 2009 ABC.",
-    instructions: "You are going to listen to three parts of a programme in which Damien Maloney is interviewed about his job as a logistician. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative A, B or C. You will hear the programme only ONCE so listen carefully. You can make notes while listening. At the end you will have one minute to check all the answers.",
+    instructions: "You are going to listen to three parts of a programme in which Damien Maloney is interviewed about his job as a logistician. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative A, B or C. You will hear the programme only ONCE so listen carefully. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -205,7 +205,7 @@ DATA.exercises.push(
     title: "The Drink That Built an Empire",
     audio: "audio/tea-empire.mp3",
     credit: LIS_CREDIT_12 + " Programme © 2010 National Public Radio.",
-    instructions: "You are going to listen to two parts of a programme about the history of tea. After each part there will be a pause to give you time to answer the questions that follow each part. Answer the questions either by writing a few words or by choosing the best alternative A, B, C or D. You will hear the programme TWICE, the second time without any pauses. You can make notes while listening. At the end you will have one minute to check all the answers.",
+    instructions: "You are going to listen to two parts of a programme about the history of tea. After each part there will be a pause to give you time to answer the questions that follow each part. Answer the questions either by writing a few words or by choosing the best alternative A, B, C or D. You will hear the programme TWICE, the second time without any pauses. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -277,7 +277,7 @@ DATA.exercises.push(
     title: "Michael Jackson’s Irish Hideaway",
     audio: "audio/jackson-hideaway.mp3",
     credit: LIS_CREDIT_13 + " Programme © Guardian News and Media Ltd 2010, reproduced with permission.",
-    instructions: "You are going to listen to four parts of a programme where Paddy Dunning, owner of Grouse Lodge in Ireland, tells the story about when Michael Jackson came to stay there with his children. After each part there will be a pause to give you time to answer the questions that follow each part. Answer the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme TWICE, the second time without any pauses. You can make notes while listening. At the end you will have one minute to check all the answers.",
+    instructions: "You are going to listen to four parts of a programme where Paddy Dunning, owner of Grouse Lodge in Ireland, tells the story about when Michael Jackson came to stay there with his children. After each part there will be a pause to give you time to answer the questions that follow each part. Answer the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme TWICE, the second time without any pauses. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -326,7 +326,7 @@ DATA.exercises.push(
     title: "Monika’s Doggie Rescue",
     audio: "audio/doggie-rescue.mp3",
     credit: LIS_CREDIT_13 + " Programme: Life Matters, reproduced by permission of the Australian Broadcasting Corporation and ABC Online © 2009 ABC.",
-    instructions: "You are going to listen to three parts of a programme where Monika Biernacki, the founder of Monika’s Doggie Rescue, talks about the hobby that took over her life. After each part there will be a pause to give you time to answer the questions that follow each part. Answer the questions either by writing a few words or by choosing the best alternative – A, B or C. You will hear the programme only ONCE, so listen carefully. You can make notes while listening. At the end you will have one minute to check all the answers.",
+    instructions: "You are going to listen to three parts of a programme where Monika Biernacki, the founder of Monika’s Doggie Rescue, talks about the hobby that took over her life. After each part there will be a pause to give you time to answer the questions that follow each part. Answer the questions either by writing a few words or by choosing the best alternative – A, B or C. You will hear the programme only ONCE, so listen carefully. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -394,7 +394,7 @@ DATA.exercises.push(
     title: "San Francisco",
     audio: "audio/san-francisco.mp3",
     credit: LIS_CREDIT_14,
-    instructions: "You are going to listen to four parts of a programme about San Francisco. There will be a pause after each part when you can answer the questions. Answer the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme TWICE, the second time without any pauses. You can make notes while listening. At the end you will have one minute to check all your answers.",
+    instructions: "You are going to listen to four parts of a programme about San Francisco. There will be a pause after each part when you can answer the questions. Answer the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme TWICE, the second time without any pauses. At the end you will have one minute to check all your answers.",
     parts: [
       {
         title: "Part 1",
@@ -443,7 +443,7 @@ DATA.exercises.push(
     title: "Fix Things and Make Them Last",
     audio: "audio/fix-things.mp3",
     credit: LIS_CREDIT_14,
-    instructions: "You are going to listen to three parts of a programme from Australia in which Ali Benton talks to her father Scott about repairing things. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme only ONCE so listen carefully. You can make notes while listening. At the end you will have one minute to check all the answers.",
+    instructions: "You are going to listen to three parts of a programme from Australia in which Ali Benton talks to her father Scott about repairing things. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme only ONCE so listen carefully. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -543,7 +543,7 @@ DATA.exercises.push(
     title: "A Gaming Revolution",
     audio: "audio/gaming-revolution.mp3",
     credit: LIS_CREDIT_15,
-    instructions: "You are going to listen to three parts of an interview with Nolan Bushnell, the creator of Pong, a video game which started a gaming revolution in the early 1970s. There will be a pause after each part when you can answer the questions. Answer all the questions either by writing a few words or by choosing the best alternative – A, B or C. Base your answers on the information in the programme. You will hear the programme only ONCE, so listen carefully. You can make notes while listening. At the end you will have one minute to check all your answers.",
+    instructions: "You are going to listen to three parts of an interview with Nolan Bushnell, the creator of Pong, a video game which started a gaming revolution in the early 1970s. There will be a pause after each part when you can answer the questions. Answer all the questions either by writing a few words or by choosing the best alternative – A, B or C. Base your answers on the information in the programme. You will hear the programme only ONCE, so listen carefully. At the end you will have one minute to check all your answers.",
     parts: [
       {
         title: "Part 1",

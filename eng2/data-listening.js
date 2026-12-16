@@ -31,7 +31,7 @@ DATA.exercises.push(
     title: "The History of the Weekend",
     audio: "audio/history-of-weekend.mp3",
     credit: LIS2_CREDIT(2013),
-    instructions: "You are going to listen to three parts of a programme about how the weekend, as we now know it, came into being. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme TWICE, the second time without any pauses. You can make notes while listening. At the end you will have one minute to check all the answers.",
+    instructions: "You are going to listen to three parts of a programme about how the weekend, as we now know it, came into being. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme TWICE, the second time without any pauses. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -69,7 +69,7 @@ DATA.exercises.push(
     title: "Crash Tackling Stereotypes",
     audio: "audio/crash-tackling.mp3",
     credit: LIS2_CREDIT(2013),
-    instructions: "You are going to listen to four parts of a programme in which you will hear some people talking about women playing rugby in Australia. After each part there will be a pause to give you time to answer the questions. Answer all the questions either by writing a few words or by choosing the best alternative: A, B, C or D. You can make notes while listening. You will hear the programme only ONCE.",
+    instructions: "You are going to listen to four parts of a programme in which you will hear some people talking about women playing rugby in Australia. After each part there will be a pause to give you time to answer the questions. Answer all the questions either by writing a few words or by choosing the best alternative: A, B, C or D. You will hear the programme only ONCE.",
     parts: [
       {
         title: "Part 1",
@@ -156,7 +156,7 @@ DATA.exercises.push(
     title: "Making an Impact",
     audio: "audio/making-an-impact.mp3",
     credit: LIS2_CREDIT(2014),
-    instructions: "You are going to listen to three parts of a programme in which Lucy Mathen talks about her life and her work in Afghanistan and India. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative A, B or C. You will hear the programme only ONCE. You can make notes while listening. At the end you will have one minute to check all the answers.",
+    instructions: "You are going to listen to three parts of a programme in which Lucy Mathen talks about her life and her work in Afghanistan and India. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative A, B or C. You will hear the programme only ONCE. At the end you will have one minute to check all the answers.",
     parts: [
       {
         title: "Part 1",
@@ -201,7 +201,7 @@ DATA.exercises.push(
     title: "Alaska’s Oil Field Ravens",
     audio: "audio/oil-field-ravens.mp3",
     credit: LIS2_CREDIT(2014),
-    instructions: "You are going to listen to two parts of a radio programme about ravens in Alaska’s oil fields. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative A, B or C. You can make notes while listening. You will hear the programme TWICE, the second time without any pauses.",
+    instructions: "You are going to listen to two parts of a radio programme about ravens in Alaska’s oil fields. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative A, B or C. You will hear the programme TWICE, the second time without any pauses.",
     parts: [
       {
         title: "Part 1",
@@ -254,7 +254,7 @@ DATA.exercises.push(
     title: "The Real Jane Austen",
     audio: "audio/real-jane-austen.mp3",
     credit: LIS2_CREDIT(2015),
-    instructions: "You are going to listen to three parts of a programme in which Paula Byrne is interviewed about her biography called The Real Jane Austen – A Life in Small Things. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative – A, B or C. You will hear the programme only ONCE. You can make notes while listening.",
+    instructions: "You are going to listen to three parts of a programme in which Paula Byrne is interviewed about her biography called The Real Jane Austen – A Life in Small Things. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative – A, B or C. You will hear the programme only ONCE.",
     parts: [
       {
         title: "Part 1",
@@ -300,7 +300,7 @@ DATA.exercises.push(
     title: "The Day the World Exploded",
     audio: "audio/krakatoa.mp3",
     credit: LIS2_CREDIT(2015),
-    instructions: "You are going to listen to two parts of a programme about the violent eruption of the Krakatoa volcano in Indonesia. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme TWICE, the second time without any pauses. You can make notes while listening.",
+    instructions: "You are going to listen to two parts of a programme about the violent eruption of the Krakatoa volcano in Indonesia. After each part there will be a pause to give you time to answer the questions that follow each part. Answer all the questions either by writing a few words or by choosing the best alternative – A, B, C or D. You will hear the programme TWICE, the second time without any pauses.",
     parts: [
       {
         title: "Part 1",

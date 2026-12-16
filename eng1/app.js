@@ -74,6 +74,18 @@ function renderHome() {
         <li>Answer all the questions. Then click <b>Check my answers</b>.</li>
         <li>Your best score is saved in this browser.</li>
       </ul>
+      <div class="gradekey">
+        <b>What the colours mean</b>
+        <div class="keyrow">
+          <span class="badge lv0">Under 35 %</span>
+          <span class="badge lv1">35 % ≈ E</span>
+          <span class="badge lv2">50 % ≈ D</span>
+          <span class="badge lv3">65 % ≈ C</span>
+          <span class="badge lv4">80 % ≈ B</span>
+          <span class="badge lv5">90 % ≈ A</span>
+        </div>
+        <p>The colours show roughly what grade your result would give on the real test. The grade limits vary from test to test, so this is only a rough guide.</p>
+      </div>
     </section>`;
 
   for (const cat of DATA.categories) {
@@ -85,7 +97,7 @@ function renderHome() {
       for (const ex of exs) {
         const sc = scores[ex.id];
         const badge = sc
-          ? `<span class="badge ${level(sc.best, sc.max)}">Best: ${sc.best} / ${sc.max}</span>`
+          ? `<span class="badge ${level(sc.best, sc.max)}" title="${roughGrade(sc.best, sc.max)}">Best: ${sc.best} / ${sc.max}</span>`
           : `<span class="badge new">Not tried</span>`;
         html += `<a class="excard" href="#${ex.id}"><span class="extitle">${esc(ex.title)}</span>${badge}</a>`;
       }
@@ -135,7 +147,7 @@ function renderExercise(ex) {
     const pct = Math.round((score / max) * 100);
     const res = $("#result");
     res.hidden = false;
-    res.innerHTML = `<div class="big ${level(score, max)}">${score} / ${max}</div><div>${message(pct)}</div>`;
+    res.innerHTML = `<div class="big ${level(score, max)}">${score} / ${max}</div><div class="rough">${roughGrade(score, max)}</div><div>${message(pct)}</div>`;
     saveScore(ex.id, score, max);
   }
   r.onChange = () => { if (state.checked) updateResult(); };
@@ -163,6 +175,13 @@ function level(score, max) {
   if (pct >= 50) return "lv2";
   if (pct >= 35) return "lv1";
   return "lv0";
+}
+
+// A careful hint, e.g. "62 % – roughly D level". Grade limits vary between real tests.
+function roughGrade(score, max) {
+  const pct = max ? Math.round((score / max) * 100) : 0;
+  const g = ["below E level", "roughly E level", "roughly D level", "roughly C level", "roughly B level", "roughly A level"][+level(score, max).slice(2)];
+  return `${pct} % – ${g}`;
 }
 
 function message(pct) {
