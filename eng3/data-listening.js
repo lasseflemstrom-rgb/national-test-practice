@@ -243,4 +243,64 @@ DATA.exercises.push(
       }
     ]
   }
+  ,
+
+  // ---------------------------------------------------------
+  {
+    id: "lis-southasia",
+    type: "lecture",
+    title: "South Asia on the Brink",
+    instructions: "You are going to listen to an episode of the BBC Global News Podcast in which the presenter talks to the BBC’s global affairs reporter Anbarasan Ethirajan about how climate change and international conflicts are affecting food and fuel in India and the rest of South Asia. The programme is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    video: { type: "youtube", id: "NnSLpBHlfFc" },
+    pause: 60,
+    credit: "Global News Podcast, BBC World Service. Embedded from YouTube.",
+    sourceUrl: "https://www.youtube.com/watch?v=NnSLpBHlfFc",
+    parts: [
+      {
+        title: "Part 1",
+        end: 256,   // 4:16 – after the forest fires in Indonesia, before the Indian monsoon figures
+        questions: [
+          { kind: "mc", q: "What is the warning from the head of the UN about?", options: ["Climate-related disasters are damaging people’s lives and economies all over the world", "The wars in Europe and the Middle East will soon lead to climate disasters", "El Niño is likely to destroy most of the world’s harvests this year", "Rising energy costs are slowing down the fight against climate change"], answer: 0 },
+          { kind: "short", q: "In which country is the climate summit (COP) being held?", model: "Turkey.", accept: ["turk"] },
+          { kind: "mc", q: "What is the main aim of the summit, according to the reporter?", options: ["Agreeing on how much richer countries should pay for climate disasters", "Limiting global warming, partly by changing how energy is produced and used", "Deciding how mountain regions should be protected from flooding", "Making electricity cheaper for developing countries"], answer: 1 },
+          { kind: "short", q: "Why do Nepal and Bhutan want mountains to be discussed at the summit?", model: "Global warming is melting Himalayan glaciers, which they link to a devastating flash flood that killed over 1,400 people.", accept: ["glacier|melt|flood|flash|disaster"] },
+          { kind: "mc", q: "What makes this year’s El Niño especially worrying, according to the programme?", options: ["It is a new phenomenon that scientists do not yet fully understand", "It now returns every two years instead of every seven", "It is unusually strong and upsets weather patterns such as the monsoon", "It mainly heats up the Pacific Ocean and has little effect on land"], answer: 2 },
+          { kind: "short2", q: "When the monsoon pattern changes, what are the consequences? Mention two things.", model: ["Farming / harvests are affected", "Droughts become more intense", "More forest fires (e.g. in Indonesia)"], parts: [["agricult|farm|crop|harvest|food"], ["drought|dry"], ["fire"]] }
+        ]
+      },
+      {
+        title: "Part 2",
+        end: 513,   // 8:33 – before the presenter turns to the wars
+        questions: [
+          { kind: "mc", q: "What is said about this year’s monsoon in India?", options: ["It brought more rain than the previous year in most states", "It was among the driest in a decade", "It caused drought in over 80 per cent of the country", "It arrived much later than usual in Karnataka"], answer: 1 },
+          { kind: "short", q: "What problem do farmers in the drought-hit states face for the coming season?", model: "There is not enough water for the winter crops.", accept: ["water", "winter"] },
+          { kind: "mc", q: "Which of these statements about prices in India is correct?", options: ["General inflation is now higher than food inflation", "Food is becoming more expensive faster than other goods", "Prices only went up during the festival season", "Rice and pulses are expensive, but meat has become cheaper"], answer: 1 },
+          { kind: "pair", q: "How are agricultural workers reacting to the lack of work in the countryside, and what is the effect?", labels: ["What they do:", "The effect:"], model: ["They move to the cities to find work", "It puts pressure on the big cities"], parts: [["move|migrat|leav|cit(y|ies)|town|urban"], ["pressure|crowd|strain|burden|problem"]] },
+          { kind: "mc", q: "What does the example from Sri Lanka show?", options: ["The monsoon season is becoming several months longer", "Rain increasingly falls in short, extremely heavy bursts", "Melting glaciers have become a threat in Sri Lanka", "Island nations are less affected by El Niño"], answer: 1 },
+          { kind: "short", q: "What is the main argument behind the demand for “climate justice”?", model: "The countries that suffer most, like Nepal, have contributed least to the emissions that cause climate change.", accept: ["(less|least|little|small|low|not|hardly).{0,40}(pollut|emission|co2|carbon|contribut|caus|responsib)", "(pollut|emission|co2|carbon|contribut|caus|responsib).{0,40}(less|least|little|small|low)", "(rich|wealth|big|large).{0,30}(pay|help|fund|money)"] },
+          { kind: "mc", q: "What is said about Nepal and money?", options: ["It has already received five billion dollars from wealthier countries", "It needs billions of dollars to help communities recover after the flood", "It is asking for hundreds of billions of dollars, just like Africa", "It plans to pay for the relief work by cutting its emissions"], answer: 1 },
+          { kind: "mc", q: "What concern do some leaders raise about the summit?", options: ["The US has promised to drill for less oil", "Climate financing has taken over the whole debate", "Wars and fossil fuels are pushing the move towards electricity into the background", "Electric cars are getting too much attention"], answer: 2 }
+        ]
+      },
+      {
+        title: "Part 3",
+        questions: [
+          { kind: "short", q: "Why are the wars making fertilizer more expensive? Give one reason.", model: "Natural gas, a key ingredient, comes from the Gulf through the Strait of Hormuz / gas plants are hit / Russia, a big producer, can’t export enough.", accept: ["gas", "russia", "hormuz|gulf|qatar", "(ship|export|transport|deliver).{0,30}(fertili|enough)"] },
+          { kind: "mc", q: "Why can’t the Indian government simply raise the price of fertilizer?", options: ["Farmers depend on fertilizer being kept cheap by the state", "India already produces all the fertilizer it needs", "The fertilizer subsidy has recently been cut", "World market prices for fertilizer have actually fallen"], answer: 0 },
+          { kind: "short", q: "Apart from fertilizer, how do higher fuel prices hit Indian farmers?", model: "They can hardly afford fuel for their tractors, motors and other farm vehicles.", accept: ["tractor|motor|vehicle|machine|pump|fill"] },
+          { kind: "mc", q: "What is the situation so far, according to the reporter?", options: ["Fertilizer deliveries to Asia have stopped completely", "There is no serious shortage yet, but shipping has become more expensive", "Insurance companies now refuse to cover oil tankers", "Freight costs are falling as fuel prices go down"], answer: 1 },
+          { kind: "short2", q: "Why are the clothing factory workers in Bangladesh demanding higher pay? Mention two reasons.", model: ["Fuel costs have gone up", "Food prices have risen", "Transport has become more expensive"], parts: [["fuel|petrol|oil|gas"], ["food"], ["transport|travel|bus|commut"]] },
+          { kind: "mc", q: "How does the shortage of cooking gas affect households in Pakistan and Bangladesh?", options: ["They have to wait longer and pay more for gas", "They have stopped using gas cylinders altogether", "The central pipeline has been shut down for good", "Gas is only available during the festival season"], answer: 0 }
+        ]
+      },
+      {
+        title: "After listening to the whole programme",
+        noAudio: true,
+        questions: [
+          { kind: "mc", q: "What is the main message of the programme?", options: ["El Niño is the single biggest reason why prices are rising in South Asia", "The climate summit has found solutions to Asia’s food and fuel problems", "Climate change and distant wars together are making everyday life harder and more expensive in South Asia", "Western countries are suffering more from the crisis than South Asia"], answer: 2 },
+          { kind: "short", q: "Near the end, the reporter says that the crisis is “not simply about what is happening in the Middle East”. What point is he making?", model: "Faraway wars have direct effects on ordinary people’s everyday lives – even what they can cook in their kitchens.", accept: ["kitchen|household|home|everyday|daily|ordinary|families|cooking|cost of living|people.{0,20}(life|lives)"] }
+        ]
+      }
+    ]
+  }
 );
