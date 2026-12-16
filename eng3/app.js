@@ -68,7 +68,7 @@ function renderHome() {
   let html = `
     <section class="intro card">
       <h2>Welcome!</h2>
-      <p>Here you can practise for the national test in English 3. The tasks look like the ones in the real test.</p>
+      <p>Here you can practise for the course test in English 3. The tasks look like the ones in the real test.</p>
       <ul>
         <li>Choose a task below.</li>
         <li>Answer all the questions. Then click <b>Check my answers</b>.</li>
@@ -222,10 +222,12 @@ function shortHTML(q, num) {
     </div>`;
   }
   if (q.kind === "short2") {
+    const n = q.count || 2;   // number of answer lines = number of points
+    const lines = Array.from({ length: n }, (_, k) =>
+      `<input type="text" class="sa" autocomplete="off" spellcheck="false" placeholder="${esc(q.labels ? q.labels[k] : "Example " + (k + 1))}">`).join("\n      ");
     return `<div class="q short two">
-      <div class="qtext"><span class="num">${num}</span>${esc(q.q)} <span class="pts">(2 points)</span></div>
-      <input type="text" class="sa" autocomplete="off" spellcheck="false" placeholder="Example 1">
-      <input type="text" class="sa" autocomplete="off" spellcheck="false" placeholder="Example 2">
+      <div class="qtext"><span class="num">${num}</span>${esc(q.q)} <span class="pts">(${n} points)</span></div>
+      ${lines}
       <div class="fb"></div>
     </div>`;
   }
@@ -244,7 +246,7 @@ function checkShort(el, q, onChange) {
     ok.forEach((o, k) => inputs[k].classList.add(o ? "ok" : "bad"));
     pts = ok.every(Boolean) ? 1 : 0;
   } else if (q.kind === "short2") {
-    max = 2;
+    max = q.count || 2;
     const used = new Set();
     for (const inp of inputs) {
       const idx = q.parts.findIndex((p, k) => !used.has(k) && matchesAny(inp.value, p));
@@ -328,7 +330,7 @@ const RENDER = {
         els().forEach((el, i) => {
           const q = qList[i];
           if (q.kind === "mc") { m += 1; s += el.classList.contains("correct") ? 1 : 0; }
-          else { m += q.kind === "short2" ? 2 : 1; s += +(el.dataset.pts || 0); }
+          else { m += q.kind === "short2" ? (q.count || 2) : 1; s += +(el.dataset.pts || 0); }
         });
         return { score: s, max: m };
       },
@@ -381,9 +383,16 @@ const RENDER = {
 
   // What's the topic? – short clips read by the computer, matched to topics
   topic(ex, body) { return topicTestMode(ex, body); },
+  // Recorded tests with the pauses built into the audio file
+  audio(ex, body) { return audioMode(ex, body); },
+  match(ex, body) { return audioMode(ex, body); },
 
   // Articles use the same renderer as longer texts
   articles(ex, body) { return RENDER.long(ex, body); },
+
+  // Mini-texts and "What's the context?" use the same renderer as news texts
+  mini(ex, body) { return RENDER.news(ex, body); },
+  context(ex, body) { return RENDER.news(ex, body); },
 
   // Rephrase – 3 to 5 words, must include the given word
   rephrase(ex, body) {
@@ -618,7 +627,7 @@ function fmt(sec) {
 function listeningTestMode(ex, body) {
   const v = ex.video;
   body.innerHTML = `
-    <aside class="lpanel">
+    <aside class="lpanel vpanel">
       <div class="player locked"><div id="ytp"></div><div class="shield" title="The recording is controlled by the page"></div></div>
       <div class="lstatus">
         <div class="phase">Press <b>Start</b> when you are ready.</div>
@@ -635,7 +644,7 @@ function listeningTestMode(ex, body) {
   const inner = $(".lq", body);
   const parts = ex.parts.map(p => ({ title: p.title, intro: "", text: [], questions: p.questions }));
   const r = RENDER.long({ ...ex, parts }, inner);
-  document.body.classList.add("has-lpanel");
+  document.body.classList.add("has-lpanel", "has-vpanel");
 
   // question numbers per part, for the labels
   let n = 0;
@@ -665,6 +674,13 @@ function listeningTestMode(ex, body) {
   const startBtn = $("#lstart", body), skipBtn = $("#lskip", body);
   let player = null, ready = false, stepIdx = -1, tick = null, stopped = false;
   let ytState = -1, priming = false, watchdog = null;
+  // No subtitles, as in the real test. YouTube has no official "off" setting for embeds
+  // (it follows each viewer's own preference), so the captions module is unloaded
+  // every time playback starts.
+  function noSubtitles() {
+    try { player.unloadModule("captions"); } catch (e) {}
+    try { player.unloadModule("cc"); } catch (e) {}
+  }
   const playerBox = $(".player", body);
   // Phones only allow playback that started from a tap. If a clip does not start,
   // the shield is lifted so the student can tap the video itself.
@@ -672,6 +688,8 @@ function listeningTestMode(ex, body) {
     playerBox.classList.remove("locked");
     playerBox.classList.add("tapme");
     phase.innerHTML = msg;
+    // on phones the video may have been scrolled away – bring it back so it can be tapped
+    if (window.innerWidth <= 1000) playerBox.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   function relock() {
     playerBox.classList.add("locked");
@@ -743,11 +761,12 @@ function listeningTestMode(ex, body) {
     player = new YT.Player("ytp", {
       host: "https://www.youtube-nocookie.com",
       videoId: v.id,
-      playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0, iv_load_policy: 3, fs: 0 },
+      playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0, cc_lang_pref: "en", hl: "en", iv_load_policy: 3, fs: 0 },
       events: {
-        onReady: () => { ready = true; startBtn.disabled = false; startBtn.textContent = "Start"; },
+        onReady: () => { noSubtitles(); ready = true; startBtn.disabled = false; startBtn.textContent = "Start"; },
         onStateChange: e => {
           ytState = e.data;
+          if (e.data === 1) noSubtitles();
           if (e.data === 1) {
             clearTimeout(watchdog);
             if (playerBox.classList.contains("tapme")) relock();
@@ -781,12 +800,112 @@ function listeningTestMode(ex, body) {
 
   window.__cleanup = () => {
     stopped = true; clear(); clearTimeout(watchdog);
-    document.body.classList.remove("has-lpanel");
+    document.body.classList.remove("has-lpanel", "has-vpanel");
     try { if (player && player.destroy) player.destroy(); } catch (e) {}
   };
   return r;
 }
 
+
+// ============================================================
+// RECORDED TESTS – an audio file with the pauses built in.
+// The student presses Start once; there is no pause or seek, as in the test.
+// ex.audio: file path. ex.topics + ex.items: matching task; otherwise ex.parts.
+// ============================================================
+function audioMode(ex, body) {
+  body.innerHTML = `
+    <aside class="lpanel apanel">
+      <div class="aplayer">
+        <div class="aicon">🎧</div>
+        <div class="atime"><span class="cur">0:00</span> / <span class="dur">–:––</span></div>
+        <div class="abar"><span></span></div>
+      </div>
+      <div class="lstatus">
+        <div class="phase">Turn up the sound and press <b>Start</b>. The pauses are in the recording – do not stop it.</div>
+        <div class="lbtns">
+          <button class="primary" id="astart">Start</button>
+          <button id="aagain" hidden>Listen again from the start</button>
+        </div>
+      </div>
+      <p class="credit">${esc(ex.credit || "")}</p>
+    </aside>
+    <div class="lq"></div>`;
+  document.body.classList.add("has-lpanel", "has-apanel");
+  const audio = new Audio(ex.audio);
+  audio.preload = "metadata";
+  const cur = $(".cur", body), dur = $(".dur", body), bar = $(".abar span", body), phase = $(".phase", body);
+  const startBtn = $("#astart", body), againBtn = $("#aagain", body);
+  audio.addEventListener("loadedmetadata", () => { dur.textContent = fmt(audio.duration); });
+  audio.addEventListener("timeupdate", () => {
+    cur.textContent = fmt(audio.currentTime);
+    if (audio.duration) bar.style.width = (audio.currentTime / audio.duration * 100) + "%";
+  });
+  audio.addEventListener("ended", () => {
+    phase.innerHTML = "<b>The recording has finished.</b> Click <b>Check my answers</b> below.";
+    againBtn.hidden = false;
+    const cb = $("#checkBtn"); if (cb) cb.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  function play(fromStart) {
+    if (fromStart) audio.currentTime = 0;
+    audio.play().then(() => {
+      startBtn.hidden = true; againBtn.hidden = true;
+      phase.innerHTML = "<b>Listening…</b> Follow the instructions in the recording.";
+    }).catch(() => {
+      phase.innerHTML = "The recording could not start. Press <b>Start</b> again.";
+      startBtn.hidden = false;
+    });
+  }
+  startBtn.onclick = () => play(false);
+  againBtn.onclick = () => play(true);
+  window.__cleanup = () => { try { audio.pause(); audio.src = ""; } catch (e) {} document.body.classList.remove("has-lpanel", "has-apanel"); };
+
+  const inner = $(".lq", body);
+  if (!ex.topics) {
+    const parts = ex.parts.map(p => ({ title: p.title, intro: p.intro || "", text: [], questions: p.questions }));
+    return RENDER.long({ ...ex, parts }, inner);
+  }
+  // matching task: each letter once, more letters than items
+  const letters = Object.keys(ex.topics);
+  const opts = () => `<option value="">–</option>` + letters.map(l => `<option value="${l}">${l} ${esc(ex.topics[l])}</option>`).join("");
+  inner.innerHTML = `
+    <div class="card topics"><h3>${esc(ex.listTitle || "Topics")}</h3>
+      <ul>${letters.map(l => `<li><b>${l}</b> ${esc(ex.topics[l])}</li>`).join("")}</ul>
+    </div>
+    <div class="card">
+      ${ex.example ? `<div class="q example"><div class="qtext"><span class="num">Ex</span>Example: <b>${ex.example}</b> – ${esc(ex.topics[ex.example])}</div></div>` : ""}
+      <div class="tgrid">${ex.items.map((a, i) => `
+        <div class="q topicq" data-i="${i}">
+          <div class="qtext"><span class="num">${i + 1}</span></div>
+          <select>${opts()}</select>
+          <div class="fb"></div>
+        </div>`).join("")}</div>
+    </div>`;
+  const sels = $all(".topicq select", inner);
+  const refresh = () => {
+    const used = new Set(sels.map(s => s.value).filter(Boolean));
+    if (ex.example) used.add(ex.example);
+    sels.forEach(s => [...s.options].forEach(o => { if (o.value) o.disabled = used.has(o.value) && s.value !== o.value; }));
+  };
+  sels.forEach(s => s.addEventListener("change", refresh));
+  refresh();
+  const els = () => $all(".q.topicq", inner);
+  return {
+    score() { return { score: els().filter(e => e.classList.contains("correct")).length, max: els().length }; },
+    check() {
+      els().forEach(el => {
+        const sel = $("select", el);
+        el.classList.add(sel.value === ex.items[+el.dataset.i] ? "correct" : "wrong");
+        sel.disabled = true;
+      });
+    },
+    reveal() {
+      els().forEach(el => {
+        const a = ex.items[+el.dataset.i];
+        if (el.classList.contains("wrong")) $(".fb", el).innerHTML = `Correct answer: <b>${a} ${esc(ex.topics[a])}</b>`;
+      });
+    }
+  };
+}
 
 // ============================================================
 // WHAT'S THE TOPIC? – clips read aloud with the browser's speech synthesis
@@ -838,7 +957,7 @@ function topicTestMode(ex, body) {
   const letters = Object.keys(ex.topics);
   const opts = (used) => `<option value="">–</option>` + letters.map(l => `<option value="${l}">${l}&nbsp;&nbsp;${esc(ex.topics[l])}</option>`).join("");
   body.innerHTML = `
-    <aside class="lpanel">
+    <aside class="lpanel vpanel">
       <div class="lstatus">
         <div class="phase">Press <b>Start</b> when you are ready.</div>
         <div class="timer"></div>
@@ -861,7 +980,7 @@ function topicTestMode(ex, body) {
           <div class="fb"></div>
         </div>`).join("")}</div>
     </div>`;
-  document.body.classList.add("has-lpanel");
+  document.body.classList.add("has-lpanel", "has-vpanel");
 
   const sels = $all(".topicq select", body);
   function refreshDisabled() {
@@ -943,7 +1062,7 @@ function topicTestMode(ex, body) {
     stopped = true; window.__topicStopped = true; clear();
     try { speechSynthesis.cancel(); } catch (e) {}
     try { if (window.__topicAudio) window.__topicAudio.pause(); } catch (e) {}
-    document.body.classList.remove("has-lpanel");
+    document.body.classList.remove("has-lpanel", "has-vpanel");
   };
 
   const els = () => $all(".q.topicq", body);

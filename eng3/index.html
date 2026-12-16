@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>National Test Practice – English 3</title>
-<meta name="claude:search" content="Self-correcting practice tasks for the national test in English 3: longer articles with questions, a gap text, rephrasing sentences and finding the right word. Scores are saved in the browser.">
+<title>Course Test Practice – English 3</title>
+<meta name="claude:search" content="Self-correcting practice tasks for the course test in English 3: longer articles with questions, a gap text, rephrasing sentences and finding the right word. Scores are saved in the browser.">
 <style>
   :root {
     --blue: #c2463d;
@@ -121,7 +121,7 @@
   .credit { font-size: .85rem; color: var(--muted); margin: 0; }
   .credit a { color: var(--blue-dark); }
   /* Listening test mode: small fixed player on the right */
-  .lpanel { position: fixed; right: 16px; top: 16px; width: 320px; z-index: 20; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .lpanel { position: fixed; right: 16px; top: 16px; width: 380px; z-index: 20; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
   .lpanel .player { margin-bottom: 10px; }
   .player.locked .shield { position: absolute; inset: 0; z-index: 2; }
   .player.tapme { outline: 4px solid #c2463d; outline-offset: 2px; animation: tapPulse 1.2s ease-in-out infinite; }
@@ -134,7 +134,7 @@
   .lbtns { display: flex; gap: 8px; flex-wrap: wrap; }
   .lpanel .credit { margin-top: 8px; font-size: .75rem; }
   section.part.active { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-light); }
-  body.has-lpanel main { max-width: 1240px; padding-right: 360px; }
+  body.has-lpanel main { max-width: 1300px; padding-right: 420px; }
   @media (max-width: 1000px) {
     body.has-lpanel main { padding-right: 16px; }
     .lpanel { position: sticky; top: 0; width: auto; right: auto; margin-bottom: 16px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px; align-items: start; }
@@ -176,17 +176,51 @@
     .keylist ol { columns: 1; }
     input.gap { width: 7em; }
   }
+  .aplayer { background: var(--blue-light); border-radius: 8px; padding: 12px; margin-bottom: 10px; text-align: center; }
+  .aicon { font-size: 2rem; line-height: 1; }
+  .atime { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--blue-dark); margin: 6px 0; }
+  .abar { height: 6px; background: #fff; border-radius: 3px; overflow: hidden; }
+  .abar span { display: block; height: 100%; width: 0; background: var(--blue); }
+  /* Recorded audio on phones and tablets: a slim bar fixed to the bottom of the screen */
+  @media (max-width: 1000px) {
+    .lpanel.apanel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; margin: 0; z-index: 30;
+      display: flex; align-items: center; gap: 10px; border-radius: 12px 12px 0 0; border-bottom: 0;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(0,0,0,.12); }
+    .apanel .aplayer { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 10px; }
+    .apanel .aicon, .apanel .credit, .apanel .phase { display: none; }
+    .apanel .atime { margin: 0; font-size: .9rem; white-space: nowrap; }
+    .apanel .abar { flex: 1; }
+    .apanel .lstatus { flex: none; }
+    .apanel .lbtns button { padding: 10px 14px; white-space: nowrap; }
+    body.has-apanel main { padding-bottom: 90px; }
+  }
+  /* YouTube must stay visible and at least 200 px tall */
+  .vpanel .player { min-height: 200px; }
+  /* Video listening on phones and tablets: the video stays in the page (it keeps playing when
+     scrolled away) and the timer/instructions become a slim bar at the bottom of the screen */
+  @media (max-width: 1000px) {
+    .lpanel.vpanel { position: static; display: block; width: auto; box-shadow: none; margin-bottom: 16px; }
+    .vpanel .player { max-width: 480px; margin: 0 auto 8px; }
+    .vpanel .lstatus { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff;
+      border-top: 1px solid var(--line); border-radius: 12px 12px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.12);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+    .vpanel .lstatus .phase { flex: 1 1 100%; font-size: .9rem; margin: 0; }
+    .vpanel .lstatus .timer { font-size: 1.2rem; }
+    .vpanel .lstatus .bar { flex: 1; margin: 0; }
+    .vpanel .lbtns button { padding: 8px 12px; }
+    body.has-vpanel main { padding-bottom: 140px; }
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a href="../"><h1>National Test Practice – English 3</h1></a>
+    <a href="../"><h1>Course Test Practice – English 3</h1></a>
     <p>Reading, listening and language use</p>
   </div>
 </header>
 <main id="app"></main>
-<footer>Practice tasks written in the style of the national test. Not official test material.</footer>
+<footer>Practice tasks written in the style of the course test. Not official test material.</footer>
 <script src="data.js"></script>
 <script src="data-reading.js"></script>
 <script src="data-usage.js"></script>
