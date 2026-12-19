@@ -677,7 +677,7 @@ function listeningTestMode(ex, body) {
   const steps = [];
   let from = 0;
   audio.forEach((x, k) => {
-    if (k === 0) steps.push({ kind: "pause", i: x.i, secs: pause, label: `Read through ${ranges[x.i]}.` });
+    if (k === 0) steps.push({ kind: "pause", i: x.i, secs: ex.readTime || 60, label: `Read through ${ranges[x.i]}.` });   // reading time before the recording starts
     steps.push({ kind: "play", i: x.i, from, to: x.p.end != null ? x.p.end : null });
     if (x.p.end != null) from = x.p.end;
     const nxt = audio[k + 1];

@@ -26,9 +26,9 @@ DATA.exercises.push(
     id: "lis-procrastinator",
     type: "lecture",
     title: "Inside the Mind of a Master Procrastinator",
-    instructions: "You are going to listen to a talk by the writer Tim Urban about procrastination – putting things off until later. The talk is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the talk only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    instructions: "You are going to listen to a talk by the writer Tim Urban about procrastination – putting things off until later. The talk is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one and a half minutes to answer the questions and read the next ones. You will hear the talk only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
     video: { type: "youtube", id: "arj7oStGLkU" },
-    pause: 60,
+    pause: 90,          // answer time after each part (reading time before the start is 60 s)
     credit: "Tim Urban, “Inside the mind of a master procrastinator”, TED2016. © TED Conferences, LLC. Licensed under CC BY-NC-ND 4.0.",
     sourceUrl: "https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator",
     parts: [
@@ -81,9 +81,9 @@ DATA.exercises.push(
     id: "lis-ai-dumber",
     type: "lecture",
     title: "Is AI Making Us Dumber?",
-    instructions: "You are going to listen to a talk by Charlie Gedeon, a university teacher and designer, about artificial intelligence and learning. The talk is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the talk only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    instructions: "You are going to listen to a talk by Charlie Gedeon, a university teacher and designer, about artificial intelligence and learning. The talk is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one and a half minutes to answer the questions and read the next ones. You will hear the talk only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
     video: { type: "youtube", id: "m8WomdCLBqE" },
-    pause: 60,
+    pause: 90,          // answer time after each part (reading time before the start is 60 s)
     credit: "Charlie Gedeon, “Is AI making us dumber? Maybe.”, TEDxSherbrooke Street West, 2025. TEDx talks are licensed under CC BY-NC-ND 4.0.",
     sourceUrl: "https://www.youtube.com/watch?v=m8WomdCLBqE",
     parts: [
@@ -137,9 +137,9 @@ DATA.exercises.push(
     id: "lis-jobhunt",
     type: "lecture",
     title: "The Job Hunt and Your Mental Health",
-    instructions: "You are going to listen to an episode of the BBC World Service programme What in the World, where the presenter Hannah talks to the business reporter Emer Moreau about how looking for a job affects young people’s mental health. You will also hear voice messages from two job seekers and a psychologist. The programme is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    instructions: "You are going to listen to an episode of the BBC World Service programme What in the World, where the presenter Hannah talks to the business reporter Emer Moreau about how looking for a job affects young people’s mental health. You will also hear voice messages from two job seekers and a psychologist. The programme is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one and a half minutes to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
     video: { type: "youtube", id: "rZY4tGrD8Zw" },
-    pause: 60,
+    pause: 90,          // answer time after each part (reading time before the start is 60 s)
     credit: "“How your job hunt is affecting your mental health”, What in the World, BBC World Service. Embedded from the BBC World Service YouTube channel.",
     sourceUrl: "https://www.youtube.com/watch?v=rZY4tGrD8Zw",
     parts: [
@@ -192,9 +192,9 @@ DATA.exercises.push(
     id: "lis-sleep",
     type: "lecture",
     title: "What Happens When We Sleep?",
-    instructions: "You are going to listen to an episode of the BBC World Service programme What in the World, where the presenter Iqra Farooq talks to the science reporter Caroline Steel about sleep. You will also hear a sleep doctor, Jonathan Tam. The programme is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    instructions: "You are going to listen to an episode of the BBC World Service programme What in the World, where the presenter Iqra Farooq talks to the science reporter Caroline Steel about sleep. You will also hear a sleep doctor, Jonathan Tam. The programme is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one and a half minutes to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
     video: { type: "youtube", id: "wv01kkwGzb8" },
-    pause: 60,
+    pause: 90,          // answer time after each part (reading time before the start is 60 s)
     credit: "What in the World, BBC World Service (episode on sleep). Embedded from the BBC World Service YouTube channel.",
     sourceUrl: "https://www.youtube.com/watch?v=wv01kkwGzb8",
     parts: [
@@ -250,9 +250,9 @@ DATA.exercises.push(
     id: "lis-southasia",
     type: "lecture",
     title: "South Asia on the Brink",
-    instructions: "You are going to listen to an episode of the BBC Global News Podcast in which the presenter talks to the BBC’s global affairs reporter Anbarasan Ethirajan about how climate change and international conflicts are affecting food and fuel in India and the rest of South Asia. The programme is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one minute to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
+    instructions: "You are going to listen to an episode of the BBC Global News Podcast in which the presenter talks to the BBC’s global affairs reporter Anbarasan Ethirajan about how climate change and international conflicts are affecting food and fuel in India and the rest of South Asia. The programme is played in three parts, just like in the course test. Before the first part you have one minute to read the questions. After each part the recording stops by itself, and you get one and a half minutes to answer the questions and read the next ones. You will hear the programme only ONCE and you cannot pause it. Answer either by writing a few words or by choosing the best alternative – A, B, C or D. Press Start in the player when you are ready.",
     video: { type: "youtube", id: "NnSLpBHlfFc" },
-    pause: 60,
+    pause: 90,          // answer time after each part (reading time before the start is 60 s)
     credit: "Global News Podcast, BBC World Service. Embedded from YouTube.",
     sourceUrl: "https://www.youtube.com/watch?v=NnSLpBHlfFc",
     parts: [
