@@ -89,7 +89,7 @@ function renderHome() {
     </section>`;
 
   for (const cat of DATA.categories) {
-    html += `<section class="category"><h2>${esc(cat.title)} <span class="sv">${esc(cat.sv)}</span></h2>`;
+    html += `<section class="category"><h2>${esc(cat.title)}</h2>`;
     for (const t of cat.types) {
       const exs = DATA.exercises.filter(e => e.type === t.id);
       if (!exs.length) continue;
