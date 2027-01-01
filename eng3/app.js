@@ -401,7 +401,8 @@ const RENDER = {
   },
 
   // What's the topic? – short clips read by the computer, matched to topics
-  topic(ex, body) { return topicTestMode(ex, body); },
+  // With a recorded file (ex.audio) the topic task uses the plain audio player; otherwise the browser's voices
+  topic(ex, body) { return ex.audio ? audioMode({ ...ex, items: ex.clips.map(c => c.answer) }, body) : topicTestMode(ex, body); },
   // Recorded tests with the pauses built into the audio file
   audio(ex, body) { return audioMode(ex, body); },
   match(ex, body) { return audioMode(ex, body); },

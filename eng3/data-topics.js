@@ -8,14 +8,17 @@
 // ============================================================
 
 DATA.categories.find(c => c.id === "listening").types.unshift(
-  { id: "topic", title: "What’s the topic?", desc: "Listen to short news items, read by the computer. Decide what each one is mainly about." }
+  { id: "topic", title: "What’s the topic?", desc: "Listen to short news items. Decide what each one is mainly about." }
 );
 
 DATA.exercises.push({
   id: "topic-a",
   type: "topic",
   title: "What’s the Topic? A",
-  instructions: "You are going to hear 10 speakers, each talking about a different topic. After each item there is a short pause for you to choose which topic is MAINLY being talked about. Several topics may seem to fit partly – choose the one that best describes the item as a whole. You can only use each letter ONCE, and there are more topics than items. The items are read ONCE only. First you get 40 seconds to read the list of topics. The clips are read by your computer’s built-in voices, so turn up the sound. Press Start when you are ready.",
+  instructions: "You are going to hear 10 speakers, each talking about a different topic. After each item there is a short pause for you to choose which topic is MAINLY being talked about. Several topics may seem to fit partly – choose the one that best describes the item as a whole. You can only use each letter ONCE, and there are more topics than items. The items are played ONCE only. Read through the list of topics before you press Start – the first speaker starts straight away. The pauses are in the recording.",
+  audio: "audio/topic-a.mp3",
+  credit: "Original texts. Voices generated with the Kokoro text-to-speech model.",
+  listTitle: "Topics",
   readTime: 40,
   gap: 20,
   checkTime: 60,
@@ -44,7 +47,10 @@ DATA.exercises.push({
   id: "topic-b",
   type: "topic",
   title: "What’s the Topic? B",
-  instructions: "You are going to hear 10 speakers, each talking about a different topic. After each item there is a short pause for you to choose which topic is MAINLY being talked about. Several topics may seem to fit partly – choose the one that best describes the item as a whole. You can only use each letter ONCE, and there are more topics than items. The items are read ONCE only. First you get 40 seconds to read the list of topics. The clips are read by your computer’s built-in voices, so turn up the sound. Press Start when you are ready.",
+  instructions: "You are going to hear 10 speakers, each talking about a different topic. After each item there is a short pause for you to choose which topic is MAINLY being talked about. Several topics may seem to fit partly – choose the one that best describes the item as a whole. You can only use each letter ONCE, and there are more topics than items. The items are played ONCE only. Read through the list of topics before you press Start – the first speaker starts straight away. The pauses are in the recording.",
+  audio: "audio/topic-b.mp3",
+  credit: "Original texts. Voices generated with the Kokoro text-to-speech model.",
+  listTitle: "Topics",
   readTime: 40,
   gap: 20,
   checkTime: 60,
@@ -66,5 +72,69 @@ DATA.exercises.push({
     { lang: "en-US", answer: "S", text: "Behind the walls of a high-security prison sits a restaurant that has become one of the most sought-after reservations in the region. Every dish is prepared and served by inmates, many of whom had never cooked a meal before they enrolled in the training programme. Those who complete it leave with a professional qualification, and staff help them find positions in hotels and restaurants on their release. According to the organisers, graduates are significantly less likely to reoffend than other former prisoners." },
     { lang: "en-AU", answer: "R", text: "When a supermarket chain rearranged the layout of its stores, managers were taken aback by how many customers continued to march straight to the aisle where the milk used to be – sometimes for months afterwards. Psychologists were not surprised. Research suggests that something like forty per cent of what we do each day is carried out more or less automatically, triggered by familiar surroundings rather than conscious decisions. Which is also, they note, why New Year’s resolutions are so difficult to keep." },
     { lang: "en-GB", answer: "G", text: "A few decades ago, unloading a cargo ship at the port required hundreds of dockers working in shifts around the clock. Today, at the newest terminal, the giant cranes are operated remotely by a handful of people sitting in front of screens in an air-conditioned office, while driverless vehicles shuttle containers across the quay. Union representatives say that thousands of positions have vanished in a generation, and that the skills many former dockers spent their working lives acquiring are no longer in demand." }
+  ]
+});
+
+DATA.exercises.push({
+  id: "topic-c",
+  type: "topic",
+  title: "What’s the Topic? C",
+  instructions: "You are going to hear 10 speakers, each talking about a different topic. After each item there is a short pause for you to choose which topic is MAINLY being talked about. Several topics may seem to fit partly – choose the one that best describes the item as a whole. You can only use each letter ONCE, and there are more topics than items. The items are played ONCE only. Read through the list of topics before you press Start – the first speaker starts straight away. The pauses are in the recording.",
+  audio: "audio/topic-c.mp3",
+  credit: "Original texts. Voices generated with the Kokoro text-to-speech model.",
+  listTitle: "Topics",
+  readTime: 40,
+  gap: 20,
+  checkTime: 60,
+  topics: {
+    A: "Ageing population", B: "Bureaucratic obstacle", C: "Copycat behaviour", D: "Digital dependence",
+    E: "Economic migration", F: "False alarm", G: "Forgotten pioneer", H: "Generational shift",
+    I: "Hidden motive", K: "Local resistance", L: "Misguided kindness", M: "Natural remedy",
+    N: "Overlooked minority", O: "Power struggle", P: "Public health success", R: "Rural decline",
+    S: "Self-fulfilling prophecy", T: "Tourist pressure", V: "Unlikely comeback", X: "Unwritten rules"
+  },
+  clips: [
+    { lang: "en-GB", answer: "S", text: "On the Monday morning, there was nothing fundamentally wrong with the bank. Its accounts were in order and its loans were being repaid. By Wednesday, however, a rumour had begun to circulate online that it was on the verge of collapse, and anxious customers started queuing outside its branches to withdraw their savings. The more people withdrew, the more credible the rumour seemed, and the longer the queues became. By Friday, the bank had genuinely run out of cash and was forced to close its doors – precisely as the rumour had predicted." },
+    { lang: "en-US", answer: "T", text: "The village has fewer than eight hundred permanent residents. On a busy day in July, as many as twelve thousand visitors pour off the cruise ships moored in the fjord, filling the single main street so completely that locals complain they can no longer reach the grocery shop. Rents have soared as houses are converted into holiday lets, and the primary school is struggling to find teachers who can afford to live nearby. The municipality is now considering a daily limit on arrivals, a proposal that has divided opinion among shop owners." },
+    { lang: "en-GB", answer: "L", text: "Every weekend, families arrive at the lake with bags of leftover bread, and the ducks and swans gather eagerly around them. It looks like a harmless and rather charming tradition. Wildlife experts, however, say that bread offers the birds almost nothing of nutritional value. Young birds that fill up on it can develop deformed wings that leave them unable to fly, and uneaten crusts rot in the water, encouraging algae and disease. The council has put up signs asking visitors to bring oats or peas instead – though many admit they had no idea they were doing any harm." },
+    { lang: "en-US", answer: "V", text: "Twenty years ago, they seemed destined for the landfill, along with the clunky machines needed to play them. Yet sales of cassette tapes have risen every year for the past decade, driven largely by listeners who were not even born when the format was at its peak. Independent musicians release limited editions on tape as collectors’ items, and second-hand players now sell for several times their original price. Enthusiasts admit that the sound quality is inferior, but say they value the ritual of listening to an album from beginning to end." },
+    { lang: "en-GB", answer: "G", text: "In the village churchyard there is a modest gravestone that few visitors stop to read. It belongs to a self-taught mechanic who, in the eighteen-nineties, built a glider in his barn and made several short flights across the neighbouring fields – years before the achievements that now fill the history books. He kept careful notes and sketches, but never published them, and after his death his workshop was cleared and its contents sold for scrap. Only recently did a local historian discover his notebooks in an attic and begin to piece his story together." },
+    { lang: "en-GB", answer: "X", text: "No sign instructs them to do it, and no law requires it, yet on the escalators of the London Underground, commuters stand on the right and walk on the left with remarkable discipline. Visitors who unwittingly block the left-hand side are rarely told off out loud; instead, they are met with sighs, pointed coughs and the occasional muttered “excuse me”. Sociologists point out that most societies are governed by dozens of such conventions, which everyone seems to know and almost no one can remember being taught." },
+    { lang: "en-US", answer: "C", text: "In a classic experiment, a single person stood on a busy pavement and stared up at an empty window. Only a handful of passers-by stopped to look. When the researchers increased the group to fifteen people, almost nine out of ten pedestrians halted and gazed upwards as well, even though there was nothing to see. Restaurant owners understand the principle instinctively: a crowded dining room attracts more diners than an empty one, regardless of the food. Some have even been known to seat their first customers by the window, where they can be seen from the street." },
+    { lang: "en-GB", answer: "B", text: "For almost two years, Mr Hargreaves has been trying to convince the authorities that he is alive. An administrative error at the tax office recorded him as deceased, and since then his pension has been stopped, his bank account frozen and his driving licence cancelled. Every department he contacts insists that it cannot correct its records until another department has corrected theirs first. He has filled in more than forty forms and attended two hearings in person – which, he points out, ought to have settled the question." },
+    { lang: "en-US", answer: "P", text: "For decades, a chemical added to petrol to help engines run smoothly was released into the air of every city in the world. Industry representatives insisted it was harmless, but researchers gradually linked it to damage to children’s developing brains. Once it was phased out, the levels measured in people’s blood fell dramatically – in some countries by more than ninety per cent within twenty years. Economists have estimated that the improvement in children’s health and learning has been worth trillions of dollars, far more than the cost of the change." },
+    { lang: "en-US", answer: "F", text: "It was just after eight o’clock on a Saturday morning when every mobile phone on the islands lit up with the same message: a missile was heading their way, everyone should seek shelter immediately, and this was not a drill. Parents bundled children into bathrooms, drivers abandoned their cars, and tourists sheltered in hotel basements. For thirty-eight minutes, the islands waited. Then a second message arrived, explaining that an employee had pressed the wrong button during a routine shift change. An investigation later found that the system had no simple way to cancel an alert." }
+  ]
+});
+
+DATA.exercises.push({
+  id: "topic-d",
+  type: "topic",
+  title: "What’s the Topic? D",
+  instructions: "You are going to hear 10 speakers, each talking about a different topic. After each item there is a short pause for you to choose which topic is MAINLY being talked about. Several topics may seem to fit partly – choose the one that best describes the item as a whole. You can only use each letter ONCE, and there are more topics than items. The items are played ONCE only. Read through the list of topics before you press Start – the first speaker starts straight away. The pauses are in the recording.",
+  audio: "audio/topic-d.mp3",
+  credit: "Original texts. Voices generated with the Kokoro text-to-speech model.",
+  listTitle: "Topics",
+  readTime: 40,
+  gap: 20,
+  checkTime: 60,
+  topics: {
+    A: "Borrowed tradition", B: "Changing landscape", C: "Clash of values", D: "Collective effort",
+    E: "Consumer power", F: "Cost of convenience", G: "Cultural misunderstanding", H: "Fading craft",
+    I: "Health trend", K: "Home-grown solution", L: "Legal loophole", M: "Measuring wellbeing",
+    N: "Mistaken identity", O: "Personal sacrifice", P: "Price of fame", R: "Questionable evidence",
+    S: "Second thoughts", T: "Shared space", V: "Unequal access", X: "Youth initiative"
+  },
+  clips: [
+    { lang: "en-GB", answer: "M", text: "For most of the twentieth century, a country’s success was judged almost entirely by the size of its economy. A growing number of governments now argue that this tells only part of the story. Alongside the usual figures for income and output, they survey citizens every year about how satisfied they are with their lives, how much they trust their neighbours and how often they feel lonely. Critics say such answers are too subjective to guide policy. Supporters reply that a nation can grow richer year after year while its people become steadily more miserable." },
+    { lang: "en-GB", answer: "H", text: "There are fewer than a thousand of them left in the country, and their average age is over sixty. A roof made in the traditional way from reeds or straw can last half a century, but learning to lay one properly takes an apprenticeship of five years or more, and few young people are prepared to spend that long earning a modest wage. As the older generation retires, owners of historic cottages are finding it increasingly difficult to find anyone at all who can repair them, and some have had no choice but to use modern materials instead." },
+    { lang: "en-US", answer: "L", text: "The law was meant to protect small family businesses: large stores were forbidden to open on Sundays, with one exception – shops selling goods mainly to tourists. Within months, supermarkets across the city had installed a modest shelf of postcards, key rings and souvenir mugs just inside the entrance, and declared themselves tourist shops. Inspectors found that nothing in the wording of the regulation prevented it. The city council is now rewriting the rules, while the supermarkets report that their Sunday takings are the highest of the week." },
+    { lang: "en-GB", answer: "D", text: "When the last pub in the village closed its doors, residents feared that the heart of their community had gone for good. Instead, more than three hundred of them each contributed whatever they could afford – from twenty pounds to several thousand – and together they bought the building. Today it is run almost entirely by volunteers: a retired accountant keeps the books, teenagers wash glasses on Saturday nights, and the village choir rehearses in the back room. It has even started to make a small profit, which is reinvested in the building." },
+    { lang: "en-US", answer: "F", text: "They are quick, tidy and produce a perfectly consistent cup every time, which is why millions of households have switched to them. But coffee bought in single-serving capsules works out several times more expensive per kilo than the same beans bought in a bag, and billions of the small aluminium and plastic pods are thrown away every year. Although some manufacturers offer recycling schemes, only a fraction of the capsules are ever returned. Environmental groups say that the few seconds saved each morning come at a surprisingly high price." },
+    { lang: "en-GB", answer: "N", text: "The owners of a small bakery in a Welsh market town were baffled when their social media pages were suddenly flooded with furious messages. Customers were demanding refunds, complaining about late deliveries and threatening legal action. It took them a day to work out what had happened: an international online retailer with an almost identical name had suffered a major technical failure, and thousands of its angry customers had tagged the wrong account. The bakery replied to every message politely – and gained several hundred new followers in the process." },
+    { lang: "en-US", answer: "S", text: "During the pandemic, thousands of city dwellers sold their apartments and moved to the countryside, attracted by cheaper houses, fresh air and the promise of working from home. Three years on, a significant number are quietly moving back. Surveys suggest that many underestimated how isolated they would feel, how long the drive to the nearest hospital would be, and how often their employers would eventually expect them in the office. Estate agents report that some are now selling their country properties for less than they paid for them." },
+    { lang: "en-GB", answer: "R", text: "The headlines were irresistible: scientists had found that eating chocolate every day could help people lose weight faster. The story was picked up by newspapers and television programmes in more than twenty countries. Only later did the researcher behind it reveal that the study had been deliberately designed to expose sloppy journalism. It had involved just fifteen participants, had measured so many different things that some positive result was almost guaranteed, and had never been properly checked by other scientists. Hardly any of the reporters had asked to see the data." },
+    { lang: "en-US", answer: "K", text: "For decades, international aid programmes tried to halt the spread of the desert by planting millions of imported seedlings, most of which died within a year. The change came when farmers in the region began doing something far simpler. Beneath their fields, they realised, lay a vast network of living roots left over from trees that had been cut down. By protecting the shoots that grew from these stumps and pruning them carefully, they brought back tree cover across millions of hectares – at almost no cost, and without any outside equipment." },
+    { lang: "en-GB", answer: "G", text: "The British company had prepared carefully for its first meeting with potential partners abroad. The presentation went well, and at the end the manager handed over an elegant gift: an expensive desk clock engraved with the company logo. The atmosphere in the room changed instantly. Only afterwards did a local colleague explain that, in that culture, a clock is a traditional symbol of death, and giving one can be taken as wishing that time is running out for the person who receives it. The contract was eventually signed – but only after a very carefully worded apology." }
   ]
 });
